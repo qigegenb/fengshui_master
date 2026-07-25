@@ -1,3 +1,3 @@
 export default {
-  navigationBarTitleText: "风水报告",
+  navigationBarTitleText: "住宅匹配度",
 };

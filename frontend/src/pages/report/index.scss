@@ -54,7 +54,7 @@
 
 /* ===== 八宫图 ===== */
 .palace-section {
-  padding: 32px;
+  margin: 24px 32px 0;
 
   .section-heading {
     display: block;
@@ -98,6 +98,13 @@
     font-size: 30px;
     font-weight: bold;
     color: var(--color-text);
+  }
+
+  .cell-brief {
+    font-size: 20px;
+    color: var(--color-text-secondary);
+    text-align: center;
+    line-height: 1.3;
   }
 
   .cell-room {
@@ -166,79 +173,276 @@
   }
 }
 
-/* ===== Tabs ===== */
-.tabs-section {
-  padding: 0 32px 32px;
+/* ===== 宅命相配分析 ===== */
+.compat-section {
+  margin: 24px 32px 0;
+  padding: 36px 32px;
+  background: var(--color-card);
+  border-radius: 24px;
+  border: 1px solid transparent;
+  background-clip: padding-box;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, var(--color-accent), #b8851e, var(--color-accent));
+  }
+
+  .section-heading {
+    display: block;
+    font-size: 32px;
+    font-weight: bold;
+    color: var(--color-text);
+    margin-bottom: 24px;
+  }
 }
 
-.tab-bar {
+.compat-badge {
   display: flex;
-  background: var(--color-card);
-  border-radius: 16px;
-  padding: 8px;
-  margin-bottom: 24px;
+  justify-content: center;
+  align-items: center;
+  width: 240px;
+  margin: 0 auto 28px;
+  padding: 16px 0;
+  border-radius: 40px;
 
-  .tab {
-    flex: 1;
-    text-align: center;
-    padding: 20px 0;
-    border-radius: 12px;
+  Text {
+    font-size: 34px;
+    font-weight: bold;
+  }
+
+  &.good {
+    background: rgba(74, 157, 95, 0.18);
+    border: 2px solid rgba(74, 157, 95, 0.6);
 
     Text {
-      font-size: 28px;
-      color: var(--color-text-secondary);
+      color: var(--color-success);
     }
+  }
 
-    &.active {
-      background: var(--color-accent);
+  &.bad {
+    background: rgba(196, 77, 77, 0.18);
+    border: 2px solid rgba(196, 77, 77, 0.6);
 
-      Text {
-        color: #fff;
-        font-weight: bold;
-      }
+    Text {
+      color: var(--color-danger);
     }
   }
 }
 
-.tab-content {
+.compat-gua-row {
   display: flex;
-  flex-direction: column;
-  gap: 20px;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  margin-bottom: 28px;
 
-  .empty-tip {
-    text-align: center;
-    padding: 60px 0;
-    font-size: 26px;
+  .compat-gua-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 20px 40px;
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 16px;
+    border: 1px solid var(--color-border);
+
+    .compat-gua-name {
+      font-size: 36px;
+      font-weight: bold;
+      color: var(--color-accent);
+    }
+
+    .compat-gua-group {
+      font-size: 24px;
+      color: var(--color-text-secondary);
+    }
+  }
+
+  .compat-vs {
+    font-size: 36px;
     color: var(--color-text-secondary);
   }
 }
 
-/* 缺点卡 */
-.issue-block {
+.compat-dirs {
+  margin-bottom: 20px;
+
+  .compat-dirs-label {
+    display: block;
+    font-size: 26px;
+    color: var(--color-text-secondary);
+    margin-bottom: 12px;
+  }
+}
+
+.compat-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.dir-chip {
+  padding: 10px 24px;
+  border-radius: 24px;
+
+  Text {
+    font-size: 26px;
+    font-weight: bold;
+  }
+
+  &.good {
+    background: rgba(74, 157, 95, 0.16);
+    border: 1px solid rgba(74, 157, 95, 0.5);
+
+    Text {
+      color: var(--color-success);
+    }
+  }
+
+  &.bad {
+    background: rgba(196, 77, 77, 0.16);
+    border: 1px solid rgba(196, 77, 77, 0.5);
+
+    Text {
+      color: var(--color-danger);
+    }
+  }
+}
+
+.compat-tip {
+  display: block;
+  margin-top: 8px;
+  font-size: 24px;
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+  padding: 16px 20px;
+  background: rgba(212, 160, 85, 0.06);
+  border-radius: 12px;
+}
+
+/* ===== 当前户型关注点与化解参考 ===== */
+.concerns-section {
+  margin: 24px 32px 0;
+
+  .section-heading {
+    display: block;
+    font-size: 32px;
+    font-weight: bold;
+    color: var(--color-text);
+    margin-bottom: 24px;
+  }
+}
+
+.concerns-empty {
+  padding: 48px 0;
+  text-align: center;
   background: var(--color-card);
   border-radius: 20px;
-  padding: 28px;
-  border: 1px solid var(--color-border);
+  border: 1px solid rgba(74, 157, 95, 0.4);
 
-  .issue-top {
+  Text {
+    font-size: 28px;
+    color: var(--color-success);
+  }
+}
+
+.concern-card {
+  background: var(--color-card);
+  border-radius: 20px;
+  padding: 28px 28px 28px 32px;
+  margin-bottom: 20px;
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-border);
+
+  &.sev-heavy {
+    border-left-color: var(--color-danger);
+  }
+
+  &.sev-medium {
+    border-left-color: #f97316;
+  }
+
+  &.sev-light {
+    border-left-color: #f59e0b;
+  }
+
+  .concern-head {
     display: flex;
     justify-content: space-between;
     align-items: center;
     margin-bottom: 16px;
 
-    .issue-name {
+    .concern-title {
       font-size: 30px;
       font-weight: bold;
       color: var(--color-text);
+      flex: 1;
     }
   }
 
-  .issue-impact {
+  .concern-impact {
     display: block;
-    margin-top: 16px;
     font-size: 26px;
     color: var(--color-text-secondary);
     line-height: 1.7;
+    margin-bottom: 20px;
+  }
+}
+
+.concern-remedies {
+  background: rgba(212, 160, 85, 0.05);
+  border-radius: 16px;
+  padding: 20px 24px;
+
+  .concern-remedies-label {
+    display: block;
+    font-size: 26px;
+    font-weight: bold;
+    color: var(--color-accent);
+    margin-bottom: 16px;
+  }
+}
+
+.concern-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 14px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  .concern-step-num {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--color-accent), #b8851e);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+
+    Text {
+      font-size: 24px;
+      font-weight: bold;
+      color: #fff;
+    }
+  }
+
+  .concern-step-text {
+    flex: 1;
+    font-size: 26px;
+    color: var(--color-text);
+    line-height: 1.7;
+    padding-top: 4px;
   }
 }
 
@@ -300,55 +504,20 @@
   }
 }
 
-/* 化解卡 */
-.remedy-block {
-  background: var(--color-card);
-  border-radius: 20px;
-  padding: 28px;
-  border: 1px solid var(--color-border);
+/* ===== 吉位亮点 ===== */
+.lucky-section {
+  margin: 24px 32px 0;
 
-  .remedy-title {
+  .section-heading {
     display: block;
-    font-size: 30px;
+    font-size: 32px;
     font-weight: bold;
-    color: var(--color-accent);
-    margin-bottom: 20px;
+    color: var(--color-text);
+    margin-bottom: 24px;
   }
 
-  .remedy-step {
-    display: flex;
-    align-items: flex-start;
-    gap: 16px;
-    margin-bottom: 16px;
-
-    &:last-child {
-      margin-bottom: 0;
-    }
-
-    .step-num {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: var(--color-accent);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      flex-shrink: 0;
-
-      Text {
-        font-size: 24px;
-        font-weight: bold;
-        color: #fff;
-      }
-    }
-
-    .step-text {
-      flex: 1;
-      font-size: 26px;
-      color: var(--color-text);
-      line-height: 1.7;
-      padding-top: 4px;
-    }
+  .highlight-block {
+    margin-bottom: 20px;
   }
 }
 
@@ -428,6 +597,28 @@
       color: var(--color-text);
       line-height: 1.7;
     }
+
+    .detail-card-line {
+      display: block;
+      font-size: 26px;
+      color: var(--color-text);
+      line-height: 1.7;
+      margin-bottom: 10px;
+
+      &.is-bullet {
+        position: relative;
+        padding-left: 26px;
+        color: var(--color-text-secondary);
+
+        &::before {
+          content: "·";
+          position: absolute;
+          left: 8px;
+          top: 0;
+          color: var(--color-accent);
+        }
+      }
+    }
   }
 }
 
@@ -481,6 +672,135 @@
     Text {
       font-size: 26px;
       color: var(--color-text-secondary);
+    }
+  }
+}
+
+/* ===== 分析依据与免责声明（页脚） ===== */
+.footer-section {
+  padding: 8px 32px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  .footer-block {
+    background: var(--color-card);
+    border-radius: 16px;
+    padding: 24px;
+    border: 1px solid var(--color-border);
+
+    .footer-title {
+      display: block;
+      font-size: 28px;
+      font-weight: bold;
+      color: var(--color-accent);
+      margin-bottom: 12px;
+    }
+
+    .footer-line {
+      display: block;
+      font-size: 22px;
+      color: var(--color-text-secondary);
+      line-height: 1.7;
+      margin-bottom: 6px;
+    }
+  }
+}
+
+/* ===== 宫位详情弹层 ===== */
+.palace-modal-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  padding: 0 48px;
+}
+
+.palace-modal {
+  width: 100%;
+  background: var(--color-card);
+  border-radius: 24px;
+  border: 1px solid var(--color-border);
+  padding: 40px 32px;
+
+  .palace-modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+
+    .palace-modal-title {
+      font-size: 34px;
+      font-weight: bold;
+      color: var(--color-text);
+    }
+  }
+
+  .palace-modal-tag {
+    padding: 6px 20px;
+    border-radius: 20px;
+
+    Text {
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    &.good {
+      background: rgba(74, 157, 95, 0.2);
+
+      Text {
+        color: var(--color-success);
+      }
+    }
+
+    &.bad {
+      background: rgba(196, 77, 77, 0.2);
+
+      Text {
+        color: var(--color-danger);
+      }
+    }
+  }
+
+  .palace-modal-brief {
+    display: block;
+    font-size: 28px;
+    font-weight: bold;
+    color: var(--color-accent);
+    margin-bottom: 12px;
+  }
+
+  .palace-modal-detail {
+    display: block;
+    font-size: 26px;
+    color: var(--color-text);
+    line-height: 1.7;
+    margin-bottom: 16px;
+  }
+
+  .palace-modal-rooms {
+    display: block;
+    font-size: 24px;
+    color: var(--color-text-secondary);
+    margin-bottom: 24px;
+  }
+
+  .palace-modal-close {
+    text-align: center;
+    padding: 22px;
+    background: var(--color-accent);
+    border-radius: 16px;
+
+    Text {
+      font-size: 30px;
+      color: #fff;
+      font-weight: bold;
     }
   }
 }

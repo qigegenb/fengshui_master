@@ -13,7 +13,7 @@ import "./index.scss";
 
 const DIRECTIONS = ["南", "北", "东", "西", "东南", "西南", "东北", "西北"];
 
-const ROOM_FUNCTIONS = ["主卧", "次卧", "客厅", "厨房", "卫生间", "阳台", "书房", "储物"];
+const ROOM_FUNCTIONS = ["主卧", "次卧", "客厅", "厨房", "卫生间", "阳台", "书房", "餐厅", "储物"];
 
 const SEVERITY_CLASS: Record<string, string> = {
   "轻": "sev-light",
@@ -39,6 +39,9 @@ export default function FloorCorrect() {
   );
   const [submitting, setSubmitting] = useState(false);
   const [selectedRoomIdx, setSelectedRoomIdx] = useState<number>(-1);
+  const [showAddPanel, setShowAddPanel] = useState(false);
+  const [addNameIdx, setAddNameIdx] = useState(0);
+  const [addPalaceIdx, setAddPalaceIdx] = useState(0);
 
   const onDoorChange = (e: { detail: { value: number | string } }) => {
     const idx = Number(e.detail.value);
@@ -55,6 +58,25 @@ export default function FloorCorrect() {
       name: ROOM_FUNCTIONS[funcIdx],
     };
     setRooms(newRooms);
+  };
+
+  const onDeleteRoom = (idx: number) => {
+    Taro.showModal({
+      title: "删除房间",
+      content: `确定删除「${rooms[idx].name}」吗？`,
+      confirmColor: "#c44d4d",
+      success: (res) => {
+        if (res.confirm) {
+          setRooms(rooms.filter((_, i) => i !== idx));
+          if (selectedRoomIdx === idx) setSelectedRoomIdx(-1);
+        }
+      },
+    });
+  };
+
+  const onAddRoom = () => {
+    setRooms([...rooms, { name: ROOM_FUNCTIONS[addNameIdx], palace: DIRECTIONS[addPalaceIdx], polygon: [] }]);
+    setShowAddPanel(false);
   };
 
   const onSubmit = async () => {
@@ -112,7 +134,7 @@ export default function FloorCorrect() {
     <View className="floor-correct">
       <View className="correct-header">
         <Text className="correct-title">校正识别结果</Text>
-        <Text className="correct-tip">请核对大门朝向和房间功能，可修改后提交</Text>
+        <Text className="correct-tip">请核对大门朝向和房间功能，可增删修改后提交</Text>
       </View>
 
       {/* 大门朝向校正 */}
@@ -141,9 +163,14 @@ export default function FloorCorrect() {
         </View>
       )}
 
-      {/* 房间列表 - 点击修改功能 */}
+      {/* 房间列表 - 点击修改功能，可删除 */}
       <View className="correct-section">
         <Text className="section-label">房间功能标注</Text>
+        {rooms.length === 0 && (
+          <View className="empty-rooms-tip">
+            <Text>未识别到房间，请手动添加您家的房间</Text>
+          </View>
+        )}
         <View className="room-list">
           {rooms.map((room, i) => (
             <View
@@ -155,18 +182,57 @@ export default function FloorCorrect() {
                 <Text className="room-name">{room.name}</Text>
                 <Text className="room-palace">{room.palace}</Text>
               </View>
-              {selectedRoomIdx === i && (
-                <Picker
-                  mode="selector"
-                  range={ROOM_FUNCTIONS}
-                  onChange={onRoomFunctionChange}
-                >
-                  <Text className="room-edit">修改 ▼</Text>
-                </Picker>
-              )}
+              <View className="room-actions">
+                {selectedRoomIdx === i && (
+                  <Picker
+                    mode="selector"
+                    range={ROOM_FUNCTIONS}
+                    onChange={onRoomFunctionChange}
+                  >
+                    <Text className="room-edit">修改 ▼</Text>
+                  </Picker>
+                )}
+                <Text className="room-delete" onClick={(e) => { e.stopPropagation(); onDeleteRoom(i); }}>删除</Text>
+              </View>
             </View>
           ))}
         </View>
+
+        {/* 添加房间 */}
+        {showAddPanel ? (
+          <View className="add-room-panel">
+            <View className="add-panel-row">
+              <Text className="add-panel-label">房间名称</Text>
+              <Picker mode="selector" range={ROOM_FUNCTIONS} value={addNameIdx} onChange={(e) => setAddNameIdx(Number(e.detail.value))}>
+                <View className="add-panel-picker">
+                  <Text>{ROOM_FUNCTIONS[addNameIdx]}</Text>
+                  <Text className="picker-arrow">▼</Text>
+                </View>
+              </Picker>
+            </View>
+            <View className="add-panel-row">
+              <Text className="add-panel-label">所在方位</Text>
+              <Picker mode="selector" range={DIRECTIONS} value={addPalaceIdx} onChange={(e) => setAddPalaceIdx(Number(e.detail.value))}>
+                <View className="add-panel-picker">
+                  <Text>{DIRECTIONS[addPalaceIdx]}</Text>
+                  <Text className="picker-arrow">▼</Text>
+                </View>
+              </Picker>
+            </View>
+            <View className="add-panel-btns">
+              <View className="add-panel-cancel" onClick={() => setShowAddPanel(false)}>
+                <Text>取消</Text>
+              </View>
+              <View className="add-panel-confirm" onClick={onAddRoom}>
+                <Text>确认添加</Text>
+              </View>
+            </View>
+          </View>
+        ) : (
+          <View className="add-room-btn" onClick={() => setShowAddPanel(true)}>
+            <Text>+ 添加房间</Text>
+          </View>
+        )}
       </View>
 
       <View className="submit-btn" onClick={onSubmit}>
