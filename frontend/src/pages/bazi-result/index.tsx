@@ -83,6 +83,7 @@ export default function BaziResult() {
   };
 
   const reading = buildReading(
+    result.day_master,
     result.day_master_element,
     result.strength || "",
     wuxing,

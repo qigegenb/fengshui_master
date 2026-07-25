@@ -48,19 +48,12 @@ class ReportAgent:
                     base_url=self.llm_base_url,
                 )
                 if llm_response:
-                    # 如果 LLM 返回的是原始文本, 包装为简单结构
-                    if "_raw_text" in llm_response:
-                        raw = llm_response["_raw_text"]
-                        return {
-                            "report_id": report_id,
-                            "summary": {"headline": raw[:100], "score": 70},
-                            "cards": [
-                                {"type": "text", "title": "报告", "data": {"text": raw}}
-                            ],
-                            "rules_traced": rules_traced,
-                        }
-                    llm_response["report_id"] = report_id
-                    return llm_response
+                    # 解析成功的结构化 JSON 才直接采用
+                    if "_raw_text" not in llm_response:
+                        llm_response["report_id"] = report_id
+                        return llm_response
+                    # LLM 返回了无法解析的原始文本: 不向用户展示原文(避免满屏 JSON 串),
+                    # 降级到下方确定性引擎报告
             except Exception:
                 pass  # 降级
 
@@ -99,10 +92,23 @@ class ReportAgent:
                 "data": flying,
             })
 
-        # 综合评分
+        # 综合评分: 在原有煞气/吉项基础上, 引入五行平衡度与日主旺衰,
+        # 使不同八字的分数合理变化(仍是输入的确定性函数, 不随机)。
         auspicious_count = sum(1 for f in findings if f.get("result") == "吉")
         sha_count = sum(1 for f in findings if f.get("category") in ("缺角", "煞气"))
-        score = max(30, 80 - sha_count * 5 + auspicious_count * 3)
+        bazi = structured.get("bazi", {})
+        wuxing = bazi.get("wuxing_count", {}) or {}
+        strength = bazi.get("strength", "")
+        if wuxing:
+            vals = [float(v) for v in wuxing.values()]
+            imbalance = max(vals) - min(vals)  # 0~4.5+, 越大越偏枯
+        else:
+            imbalance = 2.0
+        balance_score = max(0.0, 10.0 - imbalance * 2.0)  # 0~10, 越平衡越高
+        strength_adj = 2 if strength == "中和" else 0
+        score = max(30, min(95, int(round(
+            70 - sha_count * 5 + auspicious_count * 3 + balance_score + strength_adj
+        ))))
 
         headline = self._generate_headline(findings, structured)
 
@@ -114,7 +120,15 @@ class ReportAgent:
         }
 
     def _generate_headline(self, findings: list, structured: dict) -> str:
-        """生成报告标题。"""
+        """生成报告标题: 嵌入日主/喜用神/命卦等输入特异信息, 避免不同盘口雷同。"""
+        bazi = structured.get("bazi", {})
+        day_master_name = bazi.get("day_master_name", "")
+        favorable = bazi.get("favorable_elements", []) or []
+        fav_unique: list = []
+        for el in favorable:
+            if el and el not in fav_unique:
+                fav_unique.append(el)
+
         bazhai = structured.get("bazhai", {})
         life_info = bazhai.get("life_gua_info", {})
         life_gua = life_info.get("gua_name", "")
@@ -122,9 +136,23 @@ class ReportAgent:
         match = bazhai.get("house_life_match", {})
         compat = match.get("compatibility", "")
 
+        # 最旺/最弱五行 (大白话嵌入标题, 进一步提高不同盘口的区分度)
+        wuxing = bazi.get("wuxing_count", {}) or {}
+        strongest_el = weakest_el = ""
+        if wuxing:
+            ordered = sorted(wuxing.items(), key=lambda kv: -float(kv[1]))
+            strongest_el = ordered[0][0]
+            weakest_el = ordered[-1][0]
+
         parts = []
+        if day_master_name:
+            parts.append(f"{day_master_name}日主")
         if life_gua:
             parts.append(f"命卦{life_gua}")
+        if fav_unique:
+            parts.append("喜" + "、".join(fav_unique))
+        if strongest_el and weakest_el and strongest_el != weakest_el:
+            parts.append(f"{strongest_el}气最旺、{weakest_el}气偏弱")
         if compat:
             parts.append(f"宅命{compat}")
         sha_count = sum(1 for f in findings if f.get("category") in ("缺角", "煞气"))
