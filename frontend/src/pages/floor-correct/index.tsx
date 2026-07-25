@@ -15,6 +15,12 @@ const DIRECTIONS = ["南", "北", "东", "西", "东南", "西南", "东北", "�
 
 const ROOM_FUNCTIONS = ["主卧", "次卧", "客厅", "厨房", "卫生间", "阳台", "书房", "储物"];
 
+const SEVERITY_CLASS: Record<string, string> = {
+  "轻": "sev-light",
+  "中": "sev-medium",
+  "重": "sev-heavy",
+};
+
 interface RecognizedRoom {
   name: string;
   palace: string;
@@ -126,7 +132,7 @@ export default function FloorCorrect() {
           <Text className="section-label">检测到缺角</Text>
           <View className="missing-list">
             {data.missing_corners.map((mc, i) => (
-              <View key={i} className={`missing-item ${mc.severity}`}>
+              <View key={i} className={`missing-item ${SEVERITY_CLASS[mc.severity] || ""}`}>
                 <Text className="missing-palace">{mc.palace}</Text>
                 <Text className="missing-severity">{mc.severity}</Text>
               </View>

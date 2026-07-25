@@ -25,6 +25,15 @@
     color: var(--color-text);
     line-height: 1.5;
   }
+
+  .summary-overview {
+    display: block;
+    margin-top: 16px;
+    font-size: 24px;
+    color: var(--color-text-secondary);
+    line-height: 1.7;
+    text-align: left;
+  }
 }
 
 .cards-scroll {
@@ -57,6 +66,94 @@
     color: var(--color-text);
     margin-bottom: 12px;
   }
+
+  .narrative-text {
+    display: block;
+    font-size: 26px;
+    color: var(--color-text);
+    line-height: 1.7;
+    margin-top: 16px;
+    padding: 16px;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 12px;
+    border-left: 4px solid var(--color-accent);
+  }
+
+  .areas-list {
+    margin-top: 16px;
+
+    .area-item {
+      display: block;
+      font-size: 24px;
+      line-height: 1.6;
+      padding: 8px 0;
+      color: var(--color-text);
+
+      &.auspicious {
+        color: var(--color-success);
+      }
+
+      &.inauspicious {
+        color: var(--color-danger);
+      }
+    }
+  }
+
+  .palaces-list {
+    margin-top: 16px;
+
+    .palace-item {
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+
+      .palace-dir {
+        display: block;
+        font-size: 28px;
+        font-weight: bold;
+        color: var(--color-accent);
+        margin-bottom: 8px;
+      }
+
+      .palace-info {
+        display: block;
+        font-size: 24px;
+        color: var(--color-text);
+        line-height: 1.6;
+        margin-bottom: 8px;
+      }
+
+      .palace-advice {
+        display: block;
+        font-size: 24px;
+        color: var(--color-text-secondary);
+        line-height: 1.6;
+      }
+    }
+  }
+
+  .remedies-list {
+    margin-top: 16px;
+
+    .remedy-item {
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+
+      .remedy-area {
+        display: block;
+        font-size: 26px;
+        font-weight: bold;
+        color: var(--color-text);
+        margin-bottom: 8px;
+      }
+
+      .remedy-text {
+        display: block;
+        font-size: 24px;
+        color: var(--color-text-secondary);
+        line-height: 1.6;
+      }
+    }
+  }
 }
 
 .progress-bar {
@@ -70,46 +167,6 @@
     height: 100%;
     background: var(--color-accent);
     border-radius: 6px;
-  }
-}
-
-.issue-item {
-  padding: 20px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-
-  .issue-header {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 8px;
-
-    .issue-name {
-      font-size: 28px;
-      color: var(--color-text);
-      font-weight: bold;
-    }
-
-    .issue-severity {
-      font-size: 24px;
-      padding: 4px 16px;
-      border-radius: 8px;
-
-      &.轻 { color: var(--color-success); background: rgba(74, 157, 95, 0.1); }
-      &.中 { color: var(--color-accent); background: rgba(212, 160, 85, 0.1); }
-      &.重 { color: var(--color-danger); background: rgba(196, 77, 77, 0.1); }
-    }
-  }
-
-  .issue-remedy {
-    display: block;
-    font-size: 24px;
-    color: var(--color-text-secondary);
-    margin-bottom: 4px;
-  }
-
-  .issue-rule {
-    font-size: 20px;
-    color: var(--color-text-secondary);
-    opacity: 0.6;
   }
 }
 

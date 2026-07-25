@@ -3,7 +3,7 @@
  * 带原始报告上下文继续提问
  */
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import { View, Text, Input, ScrollView } from "@tarojs/components";
 import Taro from "@tarojs/taro";
 import { api } from "../../services/api";
@@ -20,7 +20,11 @@ export default function Ask() {
   const [messages, setMessages] = useState<ChatMsg[]>([]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
-  const scrollRef = useRef<string>("");
+  const [scrollTo, setScrollTo] = useState("");
+
+  const scrollToBottom = () => {
+    setTimeout(() => setScrollTo("chat-bottom"), 100);
+  };
 
   useEffect(() => {
     if (!reportId) {
@@ -46,6 +50,7 @@ export default function Ask() {
     try {
       const res = await api.ask(reportId, question);
       setMessages((prev) => [...prev, { role: "master", text: res.answer }]);
+      scrollToBottom();
     } catch {
       setMessages((prev) => [
         ...prev,
@@ -61,7 +66,7 @@ export default function Ask() {
       <ScrollView
         className="chat-list"
         scrollY
-        scrollIntoView={scrollRef.current}
+        scrollIntoView={scrollTo}
         style={{ height: "calc(100vh - 120px)" }}
       >
         {messages.map((msg, i) => (

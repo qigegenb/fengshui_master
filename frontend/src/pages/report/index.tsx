@@ -21,7 +21,7 @@ interface ReportCard {
 
 interface ReportData {
   report_id: string;
-  summary: { headline: string; score: number };
+  summary: { headline: string; score: number; overview?: string };
   cards: ReportCard[];
   rules_traced: string[];
 }
@@ -87,53 +87,88 @@ export default function Report() {
   const renderCard = (card: ReportCard) => {
     const data = card.data as Record<string, unknown>;
     switch (card.type) {
-      case "bazi":
+      case "bazi": {
+        const favorable = data.favorable_elements;
+        const favorableStr = Array.isArray(favorable)
+          ? (favorable as string[]).join("、")
+          : String(favorable || "");
         return (
           <View key={card.title} className="report-card">
             <Text className="card-title">{card.title}</Text>
             <View className="card-body">
               <Text className="info-line">日主: {String(data.day_master || "")}</Text>
               <Text className="info-line">旺衰: {String(data.strength || "")}</Text>
-              <Text className="info-line">
-                喜用:{" "}
-                {Array.isArray(data.favorable_elements)
-                  ? (data.favorable_elements as string[]).join("、")
-                  : ""}
-              </Text>
+              <Text className="info-line">喜用: {favorableStr}</Text>
+              {data.description && (
+                <Text className="narrative-text">{String(data.description)}</Text>
+              )}
+              {data.current_dayun && (
+                <Text className="narrative-text">{String(data.current_dayun)}</Text>
+              )}
             </View>
           </View>
         );
-      case "house_match":
+      }
+      case "house_match": {
+        const compat = String(data.compatibility || "");
+        const isJi = compat.includes("吉");
         return (
           <View key={card.title} className="report-card">
             <Text className="card-title">{card.title}</Text>
             <View className="card-body">
               <Text className="info-line">命卦: {String(data.life_gua || "")}</Text>
               <Text className="info-line">宅卦: {String(data.house_gua || "")}</Text>
-              <Text className="info-line">配合: {String(data.compatibility || "")}</Text>
+              <Text className="info-line">配合: {compat}</Text>
               <View className="progress-bar">
                 <View
                   className="progress-fill"
-                  style={{ width: `${data.compatibility === "吉" ? 85 : 40}%` }}
+                  style={{ width: isJi ? "85%" : "40%" }}
                 />
               </View>
+              {data.description && (
+                <Text className="narrative-text">{String(data.description)}</Text>
+              )}
+              {Array.isArray(data.auspicious_areas) && (
+                <View className="areas-list">
+                  {(data.auspicious_areas as string[]).map((a, i) => (
+                    <Text key={i} className="area-item auspicious">{a}</Text>
+                  ))}
+                </View>
+              )}
+              {Array.isArray(data.inauspicious_areas) && (
+                <View className="areas-list">
+                  {(data.inauspicious_areas as string[]).map((a, i) => (
+                    <Text key={i} className="area-item inauspicious">{a}</Text>
+                  ))}
+                </View>
+              )}
             </View>
           </View>
         );
+      }
       case "issues": {
-        const issues = Array.isArray(data) ? data : [];
+        // 兼容两种格式: 数组 或 {issues_list: [...]} 对象
+        let issues: Array<Record<string, unknown>> = [];
+        if (Array.isArray(data)) {
+          issues = data as Array<Record<string, unknown>>;
+        } else if (Array.isArray(data.issues_list)) {
+          issues = data.issues_list as Array<Record<string, unknown>>;
+        }
         return (
           <View key={card.title} className="report-card">
             <Text className="card-title">{card.title}</Text>
             <View className="card-body">
-              {issues.map((issue: Record<string, unknown>, i: number) => (
+              {data.description && (
+                <Text className="narrative-text">{String(data.description)}</Text>
+              )}
+              {issues.map((issue, i) => (
                 <IssueCard
                   key={i}
                   issue={{
-                    name: String(issue.name || issue.palace || ""),
-                    severity: (issue.severity as "轻" | "中" | "重") || "轻",
-                    impact: String(issue.impact || ""),
-                    remedy: String(issue.remedy || ""),
+                    name: String(issue.title || issue.name || issue.palace || ""),
+                    severity: (issue.severity as "轻" | "中" | "重") || "中",
+                    impact: String(issue.description || issue.impact || ""),
+                    remedy: String(issue.remedy || issue.suggestion || ""),
                     rule: issue.rule ? String(issue.rule) : undefined,
                   }}
                 />
@@ -144,15 +179,13 @@ export default function Report() {
       }
       case "flying_stars": {
         const grid = data.grid as unknown;
-        const period = data.period as number;
-        // Handle grid format - could be string[][] or Array<Array<{period_star, mountain_star, facing_star}>>
+        const period = data.period as number | string;
         let starGrid: string[][];
         if (Array.isArray(grid) && grid.length > 0 && Array.isArray(grid[0])) {
           const firstCell = (grid[0] as unknown[])[0];
           if (typeof firstCell === "string") {
             starGrid = grid as string[][];
           } else if (typeof firstCell === "object" && firstCell !== null) {
-            // Object format - extract period_star
             starGrid = (grid as unknown as Record<string, number>[][]).map((row) =>
               row.map((cell) => String(cell.period_star || cell.mountain_star || ""))
             );
@@ -166,7 +199,31 @@ export default function Report() {
           <View key={card.title} className="report-card">
             <Text className="card-title">{card.title}</Text>
             <View className="card-body">
-              <FlyingStarGrid grid={starGrid} period={period} />
+              <FlyingStarGrid grid={starGrid} period={typeof period === "number" ? period : 9} />
+              {data.description && (
+                <Text className="narrative-text">{String(data.description)}</Text>
+              )}
+              {Array.isArray(data.key_palaces) && (
+                <View className="palaces-list">
+                  {(data.key_palaces as Array<Record<string, unknown>>).map((p, i) => (
+                    <View key={i} className="palace-item">
+                      <Text className="palace-dir">{String(p.direction || "")}</Text>
+                      <Text className="palace-info">{String(p.influence || "")}</Text>
+                      {p.advice && <Text className="palace-advice">{String(p.advice)}</Text>}
+                    </View>
+                  ))}
+                </View>
+              )}
+              {Array.isArray(data.remedies) && (
+                <View className="remedies-list">
+                  {(data.remedies as Array<Record<string, unknown>>).map((r, i) => (
+                    <View key={i} className="remedy-item">
+                      <Text className="remedy-area">{String(r.area || "")}</Text>
+                      <Text className="remedy-text">{String(r.suggestion || "")}</Text>
+                    </View>
+                  ))}
+                </View>
+              )}
             </View>
           </View>
         );
@@ -176,9 +233,11 @@ export default function Report() {
           <View key={card.title} className="report-card">
             <Text className="card-title">{card.title}</Text>
             <View className="card-body">
-              <Text className="info-line">
-                {typeof data === "string" ? data : JSON.stringify(data)}
-              </Text>
+              {typeof data === "string" ? (
+                <Text className="narrative-text">{data}</Text>
+              ) : (
+                <Text className="narrative-text">{JSON.stringify(data, null, 2)}</Text>
+              )}
             </View>
           </View>
         );
@@ -209,6 +268,9 @@ export default function Report() {
       <View className="summary-card">
         <ScoreRing score={report.summary.score} size={180} />
         <Text className="summary-headline">{report.summary.headline}</Text>
+        {report.summary.overview && (
+          <Text className="summary-overview">{report.summary.overview}</Text>
+        )}
       </View>
 
       {/* 卡片流 */}

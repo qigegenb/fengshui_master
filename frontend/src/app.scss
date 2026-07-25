@@ -1,6 +1,6 @@
 @use "./styles/index.scss";
 
-:root {
+page {
   /* 主题色: 水墨暗金 */
   --color-primary: #1a1a2e;
   --color-accent: #d4a055;
@@ -11,11 +11,9 @@
   --color-success: #4a9d5f;
   --color-danger: #c44d4d;
   --color-border: #2a2a3e;
-}
 
-page {
-  background-color: var(--color-bg);
-  color: var(--color-text);
+  background-color: #0f0f1a;
+  color: #e0d6c6;
   font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
   font-size: 28px;
 }

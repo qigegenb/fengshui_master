@@ -11,6 +11,11 @@ import BaziPlate from "../../components/BaziPlate";
 import WuxingRadar from "../../components/WuxingRadar";
 import "./index.scss";
 
+interface TenGodItem {
+  gan: string;
+  ten_god: string;
+}
+
 interface BaziResult {
   solar_time: string;
   true_solar_time: string;
@@ -18,9 +23,28 @@ interface BaziResult {
   day_master: string;
   day_master_element: string;
   wuxing_count: Record<string, number>;
-  ten_gods?: Record<string, string>;
+  ten_gods?: Record<string, string | TenGodItem[]>;
   dayun: Array<{ age: number; ganzhi: string; age_range: string }>;
   rules_applied: string[];
+}
+
+const POS_LABEL: Record<string, string> = {
+  year_gan: "年干",
+  year_zhi_cang: "年支藏干",
+  month_gan: "月干",
+  month_zhi_cang: "月支藏干",
+  day_gan: "日干",
+  day_zhi_cang: "日支藏干",
+  hour_gan: "时干",
+  hour_zhi_cang: "时支藏干",
+};
+
+function renderTenGodValue(value: string | TenGodItem[]): string {
+  if (typeof value === "string") return value;
+  if (Array.isArray(value)) {
+    return value.map((item) => `${item.gan}(${item.ten_god})`).join(" / ");
+  }
+  return "";
 }
 
 export default function BaziResult() {
@@ -93,8 +117,8 @@ export default function BaziResult() {
           <View className="ten-gods-grid">
             {Object.entries(result.ten_gods).map(([pos, god]) => (
               <View key={pos} className="ten-god-item">
-                <Text className="tg-position">{pos}</Text>
-                <Text className="tg-name">{god}</Text>
+                <Text className="tg-position">{POS_LABEL[pos] || pos}</Text>
+                <Text className="tg-name">{renderTenGodValue(god)}</Text>
               </View>
             ))}
           </View>
