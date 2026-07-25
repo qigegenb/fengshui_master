@@ -1,0 +1,37 @@
+/**
+ * 水墨纹理资源 - CSS 背景
+ * 使用 CSS 渐变模拟水墨纹理，不依赖外部图片资源以保小程序包体
+ */
+
+.ink-bg {
+  background: var(--color-bg);
+  background-image:
+    radial-gradient(ellipse at 20% 30%, rgba(197, 160, 71, 0.04) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 70%, rgba(197, 160, 71, 0.03) 0%, transparent 50%),
+    linear-gradient(180deg, var(--color-bg) 0%, var(--color-primary) 100%);
+}
+
+.ink-banner-bg {
+  background: linear-gradient(135deg, #1a1a2e 0%, #2a1a0e 50%, #1a1a2e 100%);
+  background-image:
+    radial-gradient(ellipse at 30% 40%, rgba(197, 160, 71, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse at 70% 60%, rgba(197, 160, 71, 0.05) 0%, transparent 60%);
+}
+
+.ink-card-bg {
+  background: var(--color-card);
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(197, 160, 71, 0.03) 0%, transparent 100%);
+}
+
+/* 分隔线 - 模拟水墨笔触 */
+.ink-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--color-border) 20%,
+    var(--color-border) 80%,
+    transparent 100%
+  );
+}

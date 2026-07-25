@@ -1,0 +1,880 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "风水算命核心引擎",
+    "description": "确定性算法 + 智能体报告层，服务微信/抖音/小红书三小程序",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/api/v1/health": {
+      "get": {
+        "summary": "Health Check",
+        "operationId": "health_check_api_v1_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/bazi": {
+      "post": {
+        "summary": "Calc Bazi",
+        "description": "八字盘计算 (确定性, 可单独调)。",
+        "operationId": "calc_bazi_api_v1_bazi_post",
+        "parameters": [
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BaZiRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaZiResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/floor-plan": {
+      "post": {
+        "summary": "Upload Floor Plan",
+        "description": "上传户型图 → 识别结果 (确定性)。",
+        "operationId": "upload_floor_plan_api_v1_floor_plan_post",
+        "parameters": [
+          {
+            "name": "door_direction",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "南",
+              "title": "Door Direction"
+            }
+          },
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_upload_floor_plan_api_v1_floor_plan_post"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FloorPlanResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/floor-plan/correct": {
+      "post": {
+        "summary": "Correct Floor Plan",
+        "description": "提交用户校正后的户型 → 重算八宫。",
+        "operationId": "correct_floor_plan_api_v1_floor_plan_correct_post",
+        "parameters": [
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FloorPlanCorrectRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FloorPlanResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/report": {
+      "post": {
+        "summary": "Generate Report",
+        "description": "综合输入 → 确定性引擎 + 智能体 → 分段结构化报告。",
+        "operationId": "generate_report_api_v1_report_post",
+        "parameters": [
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReportRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReportResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/report/{report_id}/ask": {
+      "post": {
+        "summary": "Ask Report",
+        "description": "报告追问。",
+        "operationId": "ask_report_api_v1_report__report_id__ask_post",
+        "parameters": [
+          {
+            "name": "report_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Report Id"
+            }
+          },
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AskRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AskResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/report/{report_id}": {
+      "get": {
+        "summary": "Get Report",
+        "description": "复看已生成报告。",
+        "operationId": "get_report_api_v1_report__report_id__get",
+        "parameters": [
+          {
+            "name": "report_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Report Id"
+            }
+          },
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReportResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/pay/order": {
+      "post": {
+        "summary": "Create Order",
+        "description": "支付下单 (桩, 各端回调地址区分)。",
+        "operationId": "create_order_api_v1_pay_order_post",
+        "parameters": [
+          {
+            "name": "report_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Report Id"
+            }
+          },
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/pay/callback": {
+      "post": {
+        "summary": "Pay Callback",
+        "description": "支付回调 (幂等设计)。",
+        "operationId": "pay_callback_api_v1_pay_callback_post",
+        "parameters": [
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true,
+                "title": "Data"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/": {
+      "get": {
+        "summary": "Root",
+        "operationId": "root__get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AskRequest": {
+        "properties": {
+          "question": {
+            "type": "string",
+            "title": "Question"
+          }
+        },
+        "type": "object",
+        "required": [
+          "question"
+        ],
+        "title": "AskRequest"
+      },
+      "AskResponse": {
+        "properties": {
+          "report_id": {
+            "type": "string",
+            "title": "Report Id"
+          },
+          "answer": {
+            "type": "string",
+            "title": "Answer"
+          }
+        },
+        "type": "object",
+        "required": [
+          "report_id",
+          "answer"
+        ],
+        "title": "AskResponse"
+      },
+      "BaZiRequest": {
+        "properties": {
+          "birth_time": {
+            "type": "string",
+            "title": "Birth Time",
+            "description": "出生时间 YYYY-MM-DD HH:MM"
+          },
+          "is_male": {
+            "type": "boolean",
+            "title": "Is Male",
+            "description": "是否男命",
+            "default": true
+          },
+          "longitude": {
+            "type": "number",
+            "title": "Longitude",
+            "description": "经度",
+            "default": 116.4
+          },
+          "early_late_zi": {
+            "type": "boolean",
+            "title": "Early Late Zi",
+            "description": "区分早晚子时",
+            "default": true
+          },
+          "use_true_solar_time": {
+            "type": "boolean",
+            "title": "Use True Solar Time",
+            "description": "使用真太阳时",
+            "default": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "birth_time"
+        ],
+        "title": "BaZiRequest"
+      },
+      "BaZiResponse": {
+        "properties": {
+          "solar_time": {
+            "type": "string",
+            "title": "Solar Time"
+          },
+          "true_solar_time": {
+            "type": "string",
+            "title": "True Solar Time"
+          },
+          "four_pillars": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Four Pillars"
+          },
+          "day_master": {
+            "type": "string",
+            "title": "Day Master"
+          },
+          "day_master_element": {
+            "type": "string",
+            "title": "Day Master Element"
+          },
+          "wuxing_count": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Wuxing Count"
+          },
+          "ten_gods": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Ten Gods"
+          },
+          "dayun": {
+            "items": {},
+            "type": "array",
+            "title": "Dayun"
+          },
+          "rules_applied": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Rules Applied"
+          }
+        },
+        "type": "object",
+        "required": [
+          "solar_time",
+          "true_solar_time",
+          "four_pillars",
+          "day_master",
+          "day_master_element",
+          "wuxing_count",
+          "ten_gods",
+          "dayun",
+          "rules_applied"
+        ],
+        "title": "BaZiResponse"
+      },
+      "Body_upload_floor_plan_api_v1_floor_plan_post": {
+        "properties": {
+          "image": {
+            "type": "string",
+            "contentMediaType": "application/octet-stream",
+            "title": "Image"
+          }
+        },
+        "type": "object",
+        "required": [
+          "image"
+        ],
+        "title": "Body_upload_floor_plan_api_v1_floor_plan_post"
+      },
+      "FloorPlanCorrectRequest": {
+        "properties": {
+          "outline_polygon": {
+            "items": {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            "type": "array",
+            "title": "Outline Polygon"
+          },
+          "center": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Center"
+          },
+          "main_door": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Main Door"
+          },
+          "rooms": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Rooms"
+          },
+          "door_direction": {
+            "type": "string",
+            "title": "Door Direction",
+            "default": "南"
+          }
+        },
+        "type": "object",
+        "required": [
+          "outline_polygon",
+          "center",
+          "main_door",
+          "rooms"
+        ],
+        "title": "FloorPlanCorrectRequest"
+      },
+      "FloorPlanResponse": {
+        "properties": {
+          "outline_polygon": {
+            "items": {},
+            "type": "array",
+            "title": "Outline Polygon"
+          },
+          "center": {
+            "items": {},
+            "type": "array",
+            "title": "Center"
+          },
+          "main_door": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Main Door"
+          },
+          "eight_palaces": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Eight Palaces"
+          },
+          "missing_corners": {
+            "items": {},
+            "type": "array",
+            "title": "Missing Corners"
+          },
+          "rooms": {
+            "items": {},
+            "type": "array",
+            "title": "Rooms"
+          }
+        },
+        "type": "object",
+        "required": [
+          "outline_polygon",
+          "center",
+          "main_door",
+          "eight_palaces",
+          "missing_corners",
+          "rooms"
+        ],
+        "title": "FloorPlanResponse"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "version"
+        ],
+        "title": "HealthResponse"
+      },
+      "ReportRequest": {
+        "properties": {
+          "birth_time": {
+            "type": "string",
+            "title": "Birth Time",
+            "description": "出生时间 YYYY-MM-DD HH:MM"
+          },
+          "is_male": {
+            "type": "boolean",
+            "title": "Is Male",
+            "default": true
+          },
+          "longitude": {
+            "type": "number",
+            "title": "Longitude",
+            "default": 116.4
+          },
+          "door_direction": {
+            "type": "string",
+            "title": "Door Direction",
+            "default": "南"
+          },
+          "image_path": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Image Path",
+            "description": "户型图路径(已上传)"
+          },
+          "rooms_annotation": {
+            "anyOf": [
+              {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rooms Annotation"
+          },
+          "external_sha": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "External Sha",
+            "description": "外煞勾选"
+          },
+          "user_brief": {
+            "type": "string",
+            "title": "User Brief",
+            "description": "用户简述",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "birth_time"
+        ],
+        "title": "ReportRequest"
+      },
+      "ReportResponse": {
+        "properties": {
+          "report_id": {
+            "type": "string",
+            "title": "Report Id"
+          },
+          "summary": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Summary"
+          },
+          "cards": {
+            "items": {},
+            "type": "array",
+            "title": "Cards"
+          },
+          "rules_traced": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Rules Traced"
+          }
+        },
+        "type": "object",
+        "required": [
+          "report_id",
+          "summary",
+          "cards",
+          "rules_traced"
+        ],
+        "title": "ReportResponse"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

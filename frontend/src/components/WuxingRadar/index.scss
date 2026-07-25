@@ -1,0 +1,11 @@
+.wuxing-radar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+
+  svg {
+    max-width: 100%;
+    height: auto;
+  }
+}

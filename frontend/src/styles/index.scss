@@ -1,0 +1,6 @@
+/**
+ * 全局样式入口 - 导入主题变量和水墨纹理
+ * 在 app.tsx 中引入 app.scss 即可使用所有变量
+ */
+
+@use "./ink-texture.scss";

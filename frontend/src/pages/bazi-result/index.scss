@@ -1,0 +1,179 @@
+.bazi-result {
+  padding: 32px;
+  min-height: 100vh;
+  background: var(--color-bg);
+}
+
+.loading {
+  padding: 100px;
+  text-align: center;
+  color: var(--color-text-secondary);
+}
+
+/* 八字盘动画 */
+.plate-animating {
+  opacity: 0;
+  transform: translateY(20px) scale(0.95);
+  animation: plateDrop 1.2s ease-out 0.3s forwards;
+}
+
+.plate-settled {
+  opacity: 1;
+}
+
+@keyframes plateDrop {
+  0% {
+    opacity: 0;
+    transform: translateY(-40px) scale(0.9);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(8px) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.plate {
+  background: var(--color-card);
+  border-radius: 24px;
+  padding: 40px 32px;
+  border: 1px solid var(--color-border);
+  margin-bottom: 32px;
+
+  .plate-header {
+    text-align: center;
+    margin-bottom: 32px;
+
+    .plate-title {
+      display: block;
+      font-size: 36px;
+      font-weight: bold;
+      color: var(--color-accent);
+    }
+
+    .plate-subtitle {
+      display: block;
+      margin-top: 12px;
+      font-size: 24px;
+      color: var(--color-text-secondary);
+    }
+  }
+}
+
+.section {
+  background: var(--color-card);
+  border-radius: 24px;
+  padding: 32px;
+  margin-bottom: 32px;
+  border: 1px solid var(--color-border);
+
+  .section-title {
+    display: block;
+    font-size: 30px;
+    font-weight: bold;
+    color: var(--color-text);
+    margin-bottom: 24px;
+  }
+}
+
+/* 五行雷达图 + 图例 */
+.wuxing-legend {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--color-border);
+
+  .wx-legend-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    .wx-legend-name {
+      font-size: 26px;
+      color: var(--color-text);
+      font-weight: bold;
+    }
+
+    .wx-legend-count {
+      font-size: 24px;
+      color: var(--color-text-secondary);
+      margin-top: 4px;
+    }
+  }
+}
+
+/* 十神 */
+.ten-gods-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+
+  .ten-god-item {
+    width: calc(50% - 8px);
+    display: flex;
+    align-items: center;
+    padding: 16px 20px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 12px;
+
+    .tg-position {
+      font-size: 24px;
+      color: var(--color-text-secondary);
+      margin-right: 16px;
+    }
+
+    .tg-name {
+      font-size: 28px;
+      font-weight: bold;
+      color: var(--color-text);
+    }
+  }
+}
+
+/* 大运 */
+.dayun-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+
+  .dayun-item {
+    width: calc(25% - 15px);
+    text-align: center;
+    padding: 16px 8px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 12px;
+
+    .dy-age {
+      display: block;
+      font-size: 22px;
+      color: var(--color-text-secondary);
+    }
+
+    .dy-ganzhi {
+      display: block;
+      font-size: 28px;
+      font-weight: bold;
+      color: var(--color-text);
+      margin-top: 8px;
+    }
+  }
+}
+
+/* CTA */
+.cta-btn {
+  margin-top: 20px;
+  text-align: center;
+  padding: 32px;
+  background: linear-gradient(135deg, var(--color-accent), #b8851e);
+  border-radius: 24px;
+
+  .cta-text {
+    font-size: 34px;
+    font-weight: bold;
+    color: #fff;
+  }
+}

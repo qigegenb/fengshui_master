@@ -1,0 +1,49 @@
+.flying-star-grid {
+  background: var(--color-card);
+  border-radius: 20px;
+  padding: 24px;
+  margin-bottom: 24px;
+
+  .grid-header {
+    text-align: center;
+    margin-bottom: 20px;
+
+    Text {
+      font-size: 28px;
+      color: var(--color-accent);
+      font-weight: bold;
+    }
+  }
+
+  .grid-3x3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    background: var(--color-border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .grid-cell {
+    background: var(--color-bg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 12px;
+    border: 2px solid transparent;
+    border-radius: 8px;
+
+    .star-num {
+      font-size: 48px;
+      font-weight: bold;
+      line-height: 1;
+    }
+
+    .star-name {
+      font-size: 22px;
+      color: var(--color-text-secondary);
+      margin-top: 8px;
+    }
+  }
+}
