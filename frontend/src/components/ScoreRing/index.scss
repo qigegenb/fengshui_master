@@ -1,4 +1,31 @@
 .score-ring {
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+
+  .score-ring-inner {
+    border-radius: 50%;
+    background: var(--color-card, #1e1e2f);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .score-ring-num {
+    font-weight: bold;
+    line-height: 1.1;
+  }
+
+  .score-ring-label {
+    font-size: 24px;
+    color: var(--color-text-secondary, #8a8a9a);
+    margin-top: 4px;
+  }
+}
+.score-ring {
   display: flex;
   justify-content: center;
   align-items: center;

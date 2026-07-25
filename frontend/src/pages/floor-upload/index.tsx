@@ -40,7 +40,7 @@ export default function FloorUpload() {
 
   const onRecognize = async () => {
     if (!birthTime) {
-      Taro.showToast({ title: "请先填写八字", icon: "none" });
+      Taro.showToast({ title: "户型分析需结合命理，请先填写出生信息（30秒）", icon: "none" });
       Taro.navigateTo({ url: "/pages/bazi-form/index" });
       return;
     }
@@ -69,7 +69,7 @@ export default function FloorUpload() {
 
   const onSkip = () => {
     if (!birthTime) {
-      Taro.showToast({ title: "请先填写八字", icon: "none" });
+      Taro.showToast({ title: "户型分析需结合命理，请先填写出生信息（30秒）", icon: "none" });
       Taro.navigateTo({ url: "/pages/bazi-form/index" });
       return;
     }

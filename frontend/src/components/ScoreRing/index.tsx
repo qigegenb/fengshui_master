@@ -1,5 +1,5 @@
 /**
- * 吉凶指数环组件 - SVG 自绘圆环进度
+ * 吉凶指数环组件 - 纯 CSS conic-gradient 圆环 (微信小程序不支持 SVG)
  */
 
 import { View, Text } from "@tarojs/components";
@@ -26,64 +26,32 @@ function getLabel(score: number): string {
 }
 
 export default function ScoreRing({ score, size = 160, label }: ScoreRingProps) {
-  const stroke = size * 0.06;
-  const r = (size - stroke * 2) / 2;
-  const cx = size / 2;
-  const cy = size / 2;
-  const circumference = 2 * Math.PI * r;
-  const offset = circumference * (1 - score / 100);
   const color = getColor(score);
   const textLabel = label || getLabel(score);
+  const deg = Math.round((score / 100) * 360);
+  const ringWidth = Math.round(size * 0.09);
 
   return (
-    <View className="score-ring">
-      <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
-        {/* 背景环 */}
-        <circle
-          cx={cx}
-          cy={cy}
-          r={r}
-          fill="none"
-          stroke="rgba(255,255,255,0.08)"
-          strokeWidth={stroke}
-        />
-        {/* 进度环 */}
-        <circle
-          cx={cx}
-          cy={cy}
-          r={r}
-          fill="none"
-          stroke={color}
-          strokeWidth={stroke}
-          strokeDasharray={circumference}
-          strokeDashoffset={offset}
-          strokeLinecap="round"
-          transform={`rotate(-90 ${cx} ${cy})`}
-        />
-        {/* 分数文字 */}
-        <text
-          x={cx}
-          y={cy - 6}
-          textAnchor="middle"
-          dominantBaseline="middle"
-          fill={color}
-          fontSize={size * 0.28}
-          fontWeight="bold"
-        >
+    <View
+      className="score-ring"
+      style={{
+        width: `${size}px`,
+        height: `${size}px`,
+        background: `conic-gradient(${color} 0deg ${deg}deg, rgba(255,255,255,0.08) ${deg}deg 360deg)`,
+      }}
+    >
+      <View
+        className="score-ring-inner"
+        style={{
+          width: `${size - ringWidth * 2}px`,
+          height: `${size - ringWidth * 2}px`,
+        }}
+      >
+        <Text className="score-ring-num" style={{ color, fontSize: `${size * 0.3}px` }}>
           {score}
-        </text>
-        {/* 吉凶标签 */}
-        <text
-          x={cx}
-          y={cy + size * 0.18}
-          textAnchor="middle"
-          dominantBaseline="middle"
-          fill="rgba(255,255,255,0.6)"
-          fontSize={size * 0.11}
-        >
-          {textLabel}
-        </text>
-      </svg>
+        </Text>
+        <Text className="score-ring-label">{textLabel}</Text>
+      </View>
     </View>
   );
 }

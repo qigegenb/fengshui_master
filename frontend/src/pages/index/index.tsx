@@ -18,8 +18,8 @@ export default function Index() {
         <View className="entry-card" onClick={goBazi}>
           <View className="card-icon">命</View>
           <View className="card-content">
-            <Text className="card-title">八字命理</Text>
-            <Text className="card-desc">排盘分析，日主旺衰，十神大运</Text>
+            <Text className="card-title">八字排盘</Text>
+            <Text className="card-desc">3分钟看懂你的性格与运势</Text>
           </View>
           <Text className="card-tag">免费</Text>
         </View>
@@ -27,8 +27,8 @@ export default function Index() {
         <View className="entry-card" onClick={goFloor}>
           <View className="card-icon">宅</View>
           <View className="card-content">
-            <Text className="card-title">户型风水</Text>
-            <Text className="card-desc">上传户型图，AI识别缺角煞气</Text>
+            <Text className="card-title">户型风水分析</Text>
+            <Text className="card-desc">逐房间吉凶分析 + 化解方案</Text>
           </View>
           <Text className="card-tag paid">¥29.9</Text>
         </View>

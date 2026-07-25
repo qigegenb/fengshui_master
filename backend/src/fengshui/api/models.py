@@ -54,6 +54,9 @@ class BaZiResponse(BaseModel):
     four_pillars: dict
     day_master: str
     day_master_element: str
+    day_master_name: Optional[str] = None
+    strength: Optional[str] = None
+    favorable_elements: Optional[list[str]] = None
     wuxing_count: dict
     ten_gods: dict
     dayun: list
@@ -74,6 +77,7 @@ class ReportResponse(BaseModel):
     summary: dict
     cards: list
     rules_traced: list[str]
+    floor_analysis: Optional[dict] = Field(None, description="确定性户型逐宫吉凶分析")
 
 
 class AskResponse(BaseModel):

@@ -12,193 +12,428 @@
   font-size: 32px;
 }
 
+.page-scroll {
+  flex: 1;
+  height: 100vh;
+}
+
+/* ===== 顶部评分 ===== */
 .summary-card {
-  padding: 48px 32px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding: 40px 32px;
   background: linear-gradient(135deg, var(--color-card), #2a1a0e);
-  text-align: center;
   border-bottom: 1px solid var(--color-border);
 
+  .summary-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
   .summary-headline {
-    display: block;
-    margin-top: 24px;
-    font-size: 28px;
+    font-size: 30px;
+    font-weight: bold;
     color: var(--color-text);
     line-height: 1.5;
   }
 
+  .summary-gua {
+    font-size: 24px;
+    color: var(--color-accent);
+  }
+
   .summary-overview {
-    display: block;
-    margin-top: 16px;
     font-size: 24px;
     color: var(--color-text-secondary);
     line-height: 1.7;
-    text-align: left;
   }
 }
 
-.cards-scroll {
-  flex: 1;
-  padding: 24px 32px;
-}
-
-.report-card {
-  background: var(--color-card);
-  border-radius: 24px;
+/* ===== 八宫图 ===== */
+.palace-section {
   padding: 32px;
-  margin-bottom: 24px;
-  border: 1px solid var(--color-border);
 
-  .card-title {
+  .section-heading {
     display: block;
     font-size: 32px;
     font-weight: bold;
-    color: var(--color-accent);
+    color: var(--color-text);
     margin-bottom: 24px;
-    padding-bottom: 16px;
-    border-bottom: 1px solid var(--color-border);
   }
 }
 
-.card-body {
-  .info-line {
-    display: block;
-    font-size: 28px;
-    color: var(--color-text);
-    margin-bottom: 12px;
-  }
+.palace-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 
-  .narrative-text {
-    display: block;
-    font-size: 26px;
-    color: var(--color-text);
-    line-height: 1.7;
-    margin-top: 16px;
-    padding: 16px;
-    background: rgba(255, 255, 255, 0.02);
-    border-radius: 12px;
-    border-left: 4px solid var(--color-accent);
-  }
-
-  .areas-list {
-    margin-top: 16px;
-
-    .area-item {
-      display: block;
-      font-size: 24px;
-      line-height: 1.6;
-      padding: 8px 0;
-      color: var(--color-text);
-
-      &.auspicious {
-        color: var(--color-success);
-      }
-
-      &.inauspicious {
-        color: var(--color-danger);
-      }
-    }
-  }
-
-  .palaces-list {
-    margin-top: 16px;
-
-    .palace-item {
-      padding: 16px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-
-      .palace-dir {
-        display: block;
-        font-size: 28px;
-        font-weight: bold;
-        color: var(--color-accent);
-        margin-bottom: 8px;
-      }
-
-      .palace-info {
-        display: block;
-        font-size: 24px;
-        color: var(--color-text);
-        line-height: 1.6;
-        margin-bottom: 8px;
-      }
-
-      .palace-advice {
-        display: block;
-        font-size: 24px;
-        color: var(--color-text-secondary);
-        line-height: 1.6;
-      }
-    }
-  }
-
-  .remedies-list {
-    margin-top: 16px;
-
-    .remedy-item {
-      padding: 16px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-
-      .remedy-area {
-        display: block;
-        font-size: 26px;
-        font-weight: bold;
-        color: var(--color-text);
-        margin-bottom: 8px;
-      }
-
-      .remedy-text {
-        display: block;
-        font-size: 24px;
-        color: var(--color-text-secondary);
-        line-height: 1.6;
-      }
-    }
-  }
-}
-
-.progress-bar {
-  height: 12px;
-  background: rgba(255, 255, 255, 0.05);
-  border-radius: 6px;
-  margin-top: 16px;
-  overflow: hidden;
-
-  .progress-fill {
-    height: 100%;
-    background: var(--color-accent);
-    border-radius: 6px;
-  }
-}
-
-/* 规则追溯 */
-.rules-section {
-  padding: 24px;
-
-  .rules-title {
-    font-size: 26px;
-    color: var(--color-text-secondary);
-    margin-bottom: 16px;
-    display: block;
-  }
-
-  .rules-tags {
+  .palace-row {
     display: flex;
-    flex-wrap: wrap;
     gap: 12px;
   }
+}
 
-  .rule-tag {
+.palace-cell {
+  flex: 1;
+  min-height: 150px;
+  border-radius: 16px;
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+
+  .cell-dir {
     font-size: 22px;
     color: var(--color-text-secondary);
-    background: var(--color-card);
-    padding: 8px 20px;
-    border-radius: 20px;
-    border: 1px solid var(--color-border);
+  }
+
+  .cell-star {
+    font-size: 30px;
+    font-weight: bold;
+    color: var(--color-text);
+  }
+
+  .cell-room {
+    font-size: 22px;
+    color: var(--color-text-secondary);
+    text-align: center;
+  }
+
+  &.good {
+    background: rgba(74, 157, 95, 0.16);
+    border-color: rgba(74, 157, 95, 0.5);
+
+    .cell-star {
+      color: var(--color-success);
+    }
+  }
+
+  &.bad {
+    background: rgba(196, 77, 77, 0.16);
+    border-color: rgba(196, 77, 77, 0.5);
+
+    .cell-star {
+      color: var(--color-danger);
+    }
+  }
+
+  &.center {
+    background: rgba(212, 160, 85, 0.1);
+    border-color: rgba(212, 160, 85, 0.4);
+
+    .cell-star {
+      color: var(--color-accent);
+    }
   }
 }
 
+.palace-legend {
+  display: flex;
+  gap: 40px;
+  justify-content: center;
+  margin-top: 20px;
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    Text {
+      font-size: 24px;
+      color: var(--color-text-secondary);
+    }
+
+    .legend-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+
+      &.good {
+        background: var(--color-success);
+      }
+
+      &.bad {
+        background: var(--color-danger);
+      }
+    }
+  }
+}
+
+/* ===== Tabs ===== */
+.tabs-section {
+  padding: 0 32px 32px;
+}
+
+.tab-bar {
+  display: flex;
+  background: var(--color-card);
+  border-radius: 16px;
+  padding: 8px;
+  margin-bottom: 24px;
+
+  .tab {
+    flex: 1;
+    text-align: center;
+    padding: 20px 0;
+    border-radius: 12px;
+
+    Text {
+      font-size: 28px;
+      color: var(--color-text-secondary);
+    }
+
+    &.active {
+      background: var(--color-accent);
+
+      Text {
+        color: #fff;
+        font-weight: bold;
+      }
+    }
+  }
+}
+
+.tab-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  .empty-tip {
+    text-align: center;
+    padding: 60px 0;
+    font-size: 26px;
+    color: var(--color-text-secondary);
+  }
+}
+
+/* 缺点卡 */
+.issue-block {
+  background: var(--color-card);
+  border-radius: 20px;
+  padding: 28px;
+  border: 1px solid var(--color-border);
+
+  .issue-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+
+    .issue-name {
+      font-size: 30px;
+      font-weight: bold;
+      color: var(--color-text);
+    }
+  }
+
+  .issue-impact {
+    display: block;
+    margin-top: 16px;
+    font-size: 26px;
+    color: var(--color-text-secondary);
+    line-height: 1.7;
+  }
+}
+
+.sev-badge {
+  padding: 6px 20px;
+  border-radius: 20px;
+
+  Text {
+    font-size: 24px;
+    font-weight: bold;
+  }
+
+  &.sev-heavy {
+    background: rgba(196, 77, 77, 0.2);
+
+    Text {
+      color: var(--color-danger);
+    }
+  }
+
+  &.sev-medium {
+    background: rgba(249, 115, 22, 0.2);
+
+    Text {
+      color: #f97316;
+    }
+  }
+
+  &.sev-light {
+    background: rgba(245, 158, 11, 0.2);
+
+    Text {
+      color: #f59e0b;
+    }
+  }
+}
+
+.sev-bar-track {
+  height: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 5px;
+  overflow: hidden;
+
+  .sev-bar-fill {
+    height: 100%;
+    border-radius: 5px;
+
+    &.sev-heavy {
+      background: var(--color-danger);
+    }
+
+    &.sev-medium {
+      background: #f97316;
+    }
+
+    &.sev-light {
+      background: #f59e0b;
+    }
+  }
+}
+
+/* 化解卡 */
+.remedy-block {
+  background: var(--color-card);
+  border-radius: 20px;
+  padding: 28px;
+  border: 1px solid var(--color-border);
+
+  .remedy-title {
+    display: block;
+    font-size: 30px;
+    font-weight: bold;
+    color: var(--color-accent);
+    margin-bottom: 20px;
+  }
+
+  .remedy-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 16px;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+
+    .step-num {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--color-accent);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-shrink: 0;
+
+      Text {
+        font-size: 24px;
+        font-weight: bold;
+        color: #fff;
+      }
+    }
+
+    .step-text {
+      flex: 1;
+      font-size: 26px;
+      color: var(--color-text);
+      line-height: 1.7;
+      padding-top: 4px;
+    }
+  }
+}
+
+/* 优点卡 */
+.highlight-block {
+  background: var(--color-card);
+  border-radius: 20px;
+  padding: 28px;
+  border: 1px solid rgba(74, 157, 95, 0.4);
+
+  .highlight-top {
+    margin-bottom: 12px;
+
+    .highlight-name {
+      font-size: 30px;
+      font-weight: bold;
+      color: var(--color-success);
+    }
+  }
+
+  .highlight-brief {
+    display: block;
+    font-size: 26px;
+    color: var(--color-text);
+    margin-bottom: 8px;
+  }
+
+  .highlight-impact {
+    display: block;
+    font-size: 24px;
+    color: var(--color-text-secondary);
+    line-height: 1.7;
+  }
+}
+
+/* ===== 大师详解 ===== */
+.detail-section {
+  padding: 0 32px 32px;
+
+  .detail-toggle {
+    text-align: center;
+    padding: 24px;
+    background: var(--color-card);
+    border-radius: 16px;
+    border: 1px solid var(--color-border);
+
+    .detail-toggle-text {
+      font-size: 28px;
+      color: var(--color-text-secondary);
+    }
+  }
+
+  .detail-cards {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .detail-card {
+    background: var(--color-card);
+    border-radius: 20px;
+    padding: 28px;
+    border: 1px solid var(--color-border);
+
+    .detail-card-title {
+      display: block;
+      font-size: 30px;
+      font-weight: bold;
+      color: var(--color-accent);
+      margin-bottom: 16px;
+    }
+
+    .detail-card-text {
+      display: block;
+      font-size: 26px;
+      color: var(--color-text);
+      line-height: 1.7;
+    }
+  }
+}
+
+/* ===== 追问 ===== */
 .ask-section {
-  padding: 16px 32px 32px;
+  padding: 16px 32px 48px;
   background: var(--color-card);
   border-top: 1px solid var(--color-border);
 

@@ -10,7 +10,6 @@ export interface IssueData {
   severity: "轻" | "中" | "重";
   impact: string;
   remedy: string;
-  rule?: string;
   product_link?: string | null;
 }
 
@@ -42,11 +41,6 @@ export default function IssueCard({ issue }: IssueCardProps) {
           <Text className="row-label">化解</Text>
           <Text className="row-value remedy">{issue.remedy}</Text>
         </View>
-        {issue.rule && (
-          <View className="issue-rule">
-            <Text className="rule-tag">规则: {issue.rule}</Text>
-          </View>
-        )}
       </View>
     </View>
   );

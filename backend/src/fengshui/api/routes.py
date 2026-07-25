@@ -57,6 +57,9 @@ async def calc_bazi(req: BaZiRequest, auth: bool = Depends(verify_api_key)):
         four_pillars=result["four_pillars"],
         day_master=result["day_master"],
         day_master_element=result["day_master_element"],
+        day_master_name=result.get("day_master_name"),
+        strength=result.get("strength"),
+        favorable_elements=result.get("favorable_elements"),
         wuxing_count=result["wuxing_count"],
         ten_gods=result["ten_gods"],
         dayun=result["dayun"],
@@ -134,6 +137,7 @@ async def generate_report(req: ReportRequest, auth: bool = Depends(verify_api_ke
     from ..bazi import BaZiEngine
     from ..rules import FengshuiEngine
     from ..agent import ReportAgent
+    from .analysis import build_floor_analysis
 
     # 解析出生年份
     dt = datetime.strptime(req.birth_time, "%Y-%m-%d %H:%M")
@@ -159,6 +163,7 @@ async def generate_report(req: ReportRequest, auth: bool = Depends(verify_api_ke
             "center": [0, 0],
             "outline_polygon": [[0, 0]],
             "eight_palaces": {},
+            "missing_corners": [],
         }
 
     if floor_plan_data:
@@ -172,6 +177,11 @@ async def generate_report(req: ReportRequest, auth: bool = Depends(verify_api_ke
 
     # 合并八字结果到结构化数据
     feng_result["structured_data"]["bazi"] = bazi_result
+
+    # 确定性户型逐宫吉凶分析 (不依赖 LLM)
+    floor_analysis = None
+    if floor_plan_data:
+        floor_analysis = build_floor_analysis(feng_result, floor_plan_data)
 
     # 智能体报告生成
     agent = ReportAgent()
@@ -187,6 +197,7 @@ async def generate_report(req: ReportRequest, auth: bool = Depends(verify_api_ke
         summary=report["summary"],
         cards=report["cards"],
         rules_traced=report.get("rules_traced", feng_result["rules_traced"]),
+        floor_analysis=floor_analysis,
     )
 
 

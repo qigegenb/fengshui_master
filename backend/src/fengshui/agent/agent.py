@@ -158,8 +158,7 @@ class ReportAgent:
             "report_id": report_id,
             "answer": (
                 f"根据您的风水报告分析，关于「{question}」，"
-                f"建议参考报告中的问题与化解卡片。"
+                f"建议参考报告中的问题与化解方案。"
                 f"如需详细方案，请联系专业风水师实地勘察。"
-                f"相关规则编号见报告rules_traced。"
             ),
         }

@@ -49,6 +49,9 @@ export interface BaZiResponse {
   four_pillars: { year: string; month: string; day: string; hour: string };
   day_master: string;
   day_master_element: string;
+  day_master_name?: string;
+  strength?: string;
+  favorable_elements?: string[];
   wuxing_count: Record<string, number>;
   ten_gods: Record<string, unknown>;
   dayun: Array<{ age: number; ganzhi: string; age_range: string }>;
@@ -64,11 +67,55 @@ export interface FloorPlanResponse {
   rooms: Array<{ name: string; polygon: number[][]; palace: string }>;
 }
 
+export interface FloorAnalysisPalaceIssue {
+  type: string;
+  star: string;
+  severity: string;
+  impact: string;
+  remedies: string[];
+  rooms: string[];
+}
+
+export interface FloorAnalysisPalace {
+  direction: string;
+  star: string;
+  auspicious: boolean;
+  rooms: string[];
+  issues: FloorAnalysisPalaceIssue[];
+}
+
+export interface FloorAnalysisHighlight {
+  direction: string;
+  star: string;
+  rooms: string[];
+  impact: string;
+  brief: string;
+}
+
+export interface FloorAnalysisExternalIssue {
+  type: string;
+  severity: string;
+  impact: string;
+  remedies: string[];
+  brief: string;
+}
+
+export interface FloorAnalysis {
+  palaces: FloorAnalysisPalace[];
+  highlights: FloorAnalysisHighlight[];
+  external_issues: FloorAnalysisExternalIssue[];
+  score: number;
+  house_gua: string;
+  life_gua: string;
+  compatibility: string;
+}
+
 export interface ReportResponse {
   report_id: string;
-  summary: { headline: string; score: number };
+  summary: { headline: string; score: number; overview?: string };
   cards: Array<ReportCard>;
   rules_traced: string[];
+  floor_analysis?: FloorAnalysis | null;
 }
 
 export interface ReportCard {
