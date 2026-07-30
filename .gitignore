@@ -24,3 +24,13 @@ frontend/dist/
 .pytest_cache/
 .coverage
 htmlcov/
+
+# OCR 临时文件目录
+backend/.ocr_tmp/
+
+# SQLite 数据库文件
+backend/data/
+
+# 调试产物/测试计划
+backend/.test_plans/
+.workbuddy/

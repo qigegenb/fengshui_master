@@ -42,12 +42,11 @@ export default function FloorUpload() {
           return;
         }
 
-        // 微信临时文件在开发者工具/部分机型下 uploadFile 会报 file not found，
+        // 临时文件在开发者工具/部分机型下 uploadFile 会报 file not found，
         // 先把临时文件保存到本地用户目录，再用保存后的路径上传
         try {
-          // 优先使用微信原生 fs，Taro 封装在部分版本不稳定
-          const fs = wx.getFileSystemManager();
-          const userPath = wx.env.USER_DATA_PATH;
+          const fs = Taro.getFileSystemManager();
+          const userPath = Taro.env.USER_DATA_PATH;
           const savedPath = `${userPath}/floor_plan_${Date.now()}.jpg`;
           fs.saveFile({
             tempFilePath: tempPath,

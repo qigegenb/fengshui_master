@@ -6,7 +6,9 @@
 
 import { useState, useEffect } from "react";
 import { View, Text } from "@tarojs/components";
+import Taro from "@tarojs/taro";
 import { useStore } from "../../stores";
+import { useShare } from "../../hooks/useShare";
 import BaziPlate from "../../components/BaziPlate";
 import WuxingRadar from "../../components/WuxingRadar";
 import { buildReading, ELEMENT_LUCK } from "../../utils/baziReading";
@@ -57,6 +59,14 @@ export default function BaziResult() {
   const [showPro, setShowPro] = useState(true);
   const { baziResult } = useStore();
 
+  // 接通转发/朋友圈分享
+  useShare(() => ({
+    title: result
+      ? `我的命盘：${result.day_master}${result.day_master_element}命${result.strength ? ` · 日主${result.strength}` : ""}`
+      : "八字排盘：3分钟看懂性格与运势",
+    path: "/pages/bazi-form/index",
+  }));
+
   useEffect(() => {
     if (baziResult) {
       setResult(baziResult as BaziResult);
@@ -64,11 +74,18 @@ export default function BaziResult() {
     }
   }, []);
 
+  // 无数据（如分享接收者直接打开）：引导去排盘，避免卡在"排盘中"
   if (!result)
     return (
       <View className="bazi-result">
         <View className="loading">
-          <Text>排盘中...</Text>
+          <Text>还没有命盘数据</Text>
+          <View
+            className="empty-cta"
+            onClick={() => Taro.redirectTo({ url: "/pages/bazi-form/index" })}
+          >
+            <Text>立即免费排盘</Text>
+          </View>
         </View>
       </View>
     );

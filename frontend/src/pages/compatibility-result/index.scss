@@ -1,0 +1,121 @@
+.compat-result-page {
+  min-height: 100vh;
+  background: var(--color-bg);
+  padding: var(--space-lg) var(--space-md);
+
+  .loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 300px;
+    color: var(--color-text);
+  }
+
+  .loading.loading-taiji {
+    height: 100vh;
+  }
+
+  .score-card {
+    background: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    padding: var(--space-2xl);
+    text-align: center;
+    margin-bottom: var(--space-lg);
+    transition: transform var(--duration-fast) ease, opacity var(--duration-fast) ease;
+
+    &:active {
+      transform: scale(0.98);
+      opacity: 0.9;
+    }
+
+    .score {
+      font-size: 80px;
+      color: var(--color-accent);
+      font-weight: bold;
+    }
+
+    .summary {
+      color: var(--color-text);
+      font-size: var(--font-md);
+      margin-top: var(--space-lg);
+      line-height: 1.6;
+    }
+  }
+
+  .dim-card {
+    background: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    padding: var(--space-xl);
+    margin-bottom: var(--space-lg);
+    transition: transform var(--duration-fast) ease, opacity var(--duration-fast) ease;
+
+    &:active {
+      transform: scale(0.98);
+      opacity: 0.9;
+    }
+
+    .card-title {
+      color: var(--color-accent);
+      font-size: var(--font-lg);
+      font-weight: bold;
+      margin-bottom: var(--space-lg);
+    }
+
+    .dim-item {
+      margin-bottom: var(--space-lg);
+      padding-bottom: var(--space-lg);
+      border-bottom: 1px solid var(--color-border);
+
+      &:last-child {
+        border-bottom: none;
+        margin-bottom: 0;
+        padding-bottom: 0;
+      }
+
+      .dim-header {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: var(--space-xs);
+
+        .dim-name {
+          color: var(--color-text);
+          font-size: var(--font-md);
+        }
+
+        .dim-score {
+          color: var(--color-accent);
+          font-size: var(--font-md);
+          font-weight: bold;
+        }
+      }
+
+      .dim-detail {
+        color: var(--color-text-secondary);
+        font-size: 24px;
+        line-height: 1.5;
+      }
+    }
+  }
+
+  .advice-card {
+    background: rgba(74, 157, 95, 0.1);
+    border: 1px solid rgba(74, 157, 95, 0.3);
+    border-radius: var(--radius-xl);
+    padding: var(--space-xl);
+
+    .card-title {
+      color: var(--color-success);
+      font-size: var(--font-lg);
+      font-weight: bold;
+      margin-bottom: var(--space-lg);
+    }
+
+    .advice-item {
+      color: var(--color-text);
+      font-size: var(--font-base);
+      margin-bottom: var(--space-sm);
+    }
+  }
+}

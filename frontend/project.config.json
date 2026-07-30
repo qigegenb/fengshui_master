@@ -1,8 +1,8 @@
 {
   "miniprogramRoot": "dist/",
   "projectname": "fengshui-master",
-  "description": "风水大师 - 微信小程序",
-  "appid": "your-wechat-appid",
+  "description": "风生水起 - 微信小程序",
+  "appid": "wx7776668fe97febbb",
   "setting": {
     "urlCheck": false,
     "es6": false,

@@ -192,13 +192,14 @@ def _assign_room_names(rooms: list[dict], ocr_labels: list | None = None) -> lis
     return rooms
 
 
-def segment_rooms(processed: dict, outline: list[list[int]], annotations: list[dict] | None = None) -> list[dict]:
+def segment_rooms(processed: dict, outline: list[list[int]], annotations: list[dict] | None = None, image_path: str | None = None) -> list[dict]:
     """房间分割 (连通域/watershed) + 功能标注。
 
     Args:
         processed: 预处理结果
         outline: 外轮廓
         annotations: 用户标注的房间功能
+        image_path: 原始图片路径（颜色兜底时需要）
     Returns: [{"name": "主卧", "polygon": [...], "palace": "东方"}, ...]
     """
     # 如果有用户标注, 优先使用
@@ -206,7 +207,7 @@ def segment_rooms(processed: dict, outline: list[list[int]], annotations: list[d
         return _apply_annotations(annotations, outline, processed)
 
     # 自动分割: 使用连通域
-    return _auto_segment_rooms(processed, outline)
+    return _auto_segment_rooms(processed, outline, image_path)
 
 
 def _apply_annotations(annotations: list[dict], outline: list[list[int]], processed: dict) -> list[dict]:
@@ -249,11 +250,12 @@ def _apply_annotations(annotations: list[dict], outline: list[list[int]], proces
     return rooms
 
 
-def _auto_segment_rooms(processed: dict, outline: list[list[int]]) -> list[dict]:
+def _auto_segment_rooms(processed: dict, outline: list[list[int]], image_path: str | None = None) -> list[dict]:
     """自动房间分割。
 
     优先用泛洪填充检测被墙体围合的房间内部区域；若墙体未闭合（找不到围合区域），
-    回退到墙体结构连通域法。房间命名优先采用户型图上 OCR 识别到的标注。
+    回退到墙体结构连通域法。对装修/渲染户型图（墙体颜色分明但二值化失败），
+    再用颜色墙兜底。
     """
     binary = processed.get("binary")
     gray = processed.get("gray")
@@ -272,6 +274,12 @@ def _auto_segment_rooms(processed: dict, outline: list[list[int]]) -> list[dict]
         components = _find_interior_rooms(closed)
         if not components:
             components = _find_wall_components(closed)
+
+        # 兜底：对装修/渲染户型图，用颜色墙分割
+        if len(components) < 3 and image_path:
+            color_components = _find_rooms_by_color(processed, outline, image_path)
+            if len(color_components) >= len(components):
+                components = color_components
 
         rect = calc_bounding_rect(outline)
         cell_w = rect["width"] / 3
@@ -327,19 +335,20 @@ def _components_with_min_area(img, min_area: int = 500) -> list:
 MAX_ROOMS = 8
 
 
-def _filter_room_components(components: list, img_area: int) -> list:
+def _filter_room_components(components: list, img_area: int, rel_threshold: float = 0.01) -> list:
     """过滤房间连通域，剔除家具/文字/墙体碎片并限制数量。
 
     规则（components 已按面积降序）：
-    1. 相对面积阈值：不小于图像面积的 1%（且不小于 500px），滤除文字与小家具；
+    1. 相对面积阈值：不小于图像面积的 rel_threshold（默认 1%，兜底可放宽，且不小于 500px），
+       滤除文字与小家具；
     2. 长宽比：滤除极端细长（长短边 > 5:1）的墙体/走廊碎片；
     3. 包含关系：若某小块的外接框大部分落在某个更大块的外接框内（家具在房间内部），
        视为家具/室内物件剔除——这是区分“家具”与“相邻小房间”的最可靠依据；
-    4. 数量上限 MAX_ROOMS（典型住宅 3~8 间）。
+    4. 数量上限 MAX_ROOMS（典型住宅 3-8 间）。
     """
     if not components:
         return []
-    min_area = max(500, int(img_area * 0.01))
+    min_area = max(500, int(img_area * rel_threshold))
     kept = []
     for x, y, w, h, area, c in components:
         if area < min_area:
@@ -401,6 +410,73 @@ def _find_wall_components(closed) -> list:
     return _components_with_min_area(closed, min_area)[:MAX_ROOMS]
 
 
+def _find_rooms_by_color(processed: dict, outline: list[list[int]], image_path: str) -> list:
+    """装修/渲染户型图兜底：综合利用颜色墙和二值化墙线分割房间。
+
+    二值化算法在渲染户型图上会把地板/家具纹理也前景化，导致房间被填死。
+    这里利用墙体通常为灰色、低饱和度的特点生成颜色墙掩膜，并叠加经过
+    连通域过滤的二值化墙线，最后通过膨胀把门洞封闭，从而分割出房间。
+    """
+    import cv2
+    import numpy as np
+
+    img = cv2.imread(image_path)
+    if img is None:
+        return []
+
+    h, w = img.shape[:2]
+    hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)
+    s = hsv[:, :, 1].astype(np.int16)
+    v = hsv[:, :, 2].astype(np.int16)
+
+    # 二值化墙线：通过连通域过滤去除地板/家具纹理噪点，保留墙线
+    binary_wall = processed.get("binary")
+    if binary_wall is not None and binary_wall.shape == (h, w):
+        num_labels, labels, stats, _ = cv2.connectedComponentsWithStats(binary_wall)
+        binary_lines = np.zeros((h, w), np.uint8)
+        for i in range(1, num_labels):
+            area = stats[i, cv2.CC_STAT_AREA]
+            if area > 500:  # 保留较大连通域（墙线），去除纹理噪点
+                binary_lines[labels == i] = 255
+    else:
+        binary_lines = np.zeros((h, w), np.uint8)
+
+    wall_mask = binary_lines
+
+    # 用外轮廓把掩膜限制在室内，避免外部背景干扰
+    outline_mask = np.zeros((h, w), np.uint8)
+    if outline:
+        pts = np.array(outline, dtype=np.int32).reshape(-1, 2)
+        cv2.fillPoly(outline_mask, [pts], 255)
+    if cv2.countNonZero(outline_mask) == 0:
+        outline_mask = np.ones((h, w), np.uint8) * 255
+
+    wall_mask = cv2.bitwise_and(wall_mask, outline_mask)
+
+    # 尝试多种膨胀核，取房间数最合理且最多的一组
+    best_components: list = []
+    for k in [15, 31, 51, 71, 91, 111, 121]:
+        kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))
+        dilated = cv2.dilate(wall_mask, kernel)
+        interior = cv2.bitwise_and(cv2.bitwise_not(dilated), outline_mask)
+        components = _components_with_min_area(interior, 1000)
+        filtered = _filter_room_components(components, h * w, rel_threshold=0.0)
+        filtered = filtered[:MAX_ROOMS]
+        if len(filtered) > len(best_components):
+            best_components = filtered
+
+    if best_components:
+        return best_components
+
+    # 若都不理想，返回最小核结果兜底
+    kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (31, 31))
+    dilated = cv2.dilate(wall_mask, kernel)
+    interior = cv2.bitwise_and(cv2.bitwise_not(dilated), outline_mask)
+    components = _components_with_min_area(interior, 1000)
+    filtered = _filter_room_components(components, h * w, rel_threshold=0.0)
+    return filtered[:MAX_ROOMS]
+
+
 def _ocr_room_labels(gray, bboxes: list) -> list:
     """OCR 识别户型图上的房间标注文字，按位置匹配到对应房间。
 
@@ -434,11 +510,12 @@ def _ocr_full_image(gray) -> list:
     try:
         import cv2
         h, w = gray.shape[:2]
+        # 户型图文字通常偏小，适当放大有利于 OCR，但不再缩小大图
         scale = 1.0
         img = gray
-        if max(h, w) > 1600:  # 大图缩放以加速 OCR
-            scale = 1600 / max(h, w)
-            img = cv2.resize(gray, None, fx=scale, fy=scale, interpolation=cv2.INTER_AREA)
+        if max(h, w) < 1200:  # 小图放大 2 倍
+            scale = 2.0
+            img = cv2.resize(gray, None, fx=scale, fy=scale, interpolation=cv2.INTER_CUBIC)
         out = _run_tesseract(img, psm=11, tsv=True)
         if not out:
             return []

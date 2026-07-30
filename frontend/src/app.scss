@@ -1,19 +1,238 @@
 @use "./styles/index.scss";
 
+/* ======================================================
+   设计系统 — 水墨暗金主题
+   ====================================================== */
+
 page {
-  /* 主题色: 水墨暗金 */
+  /* —— 主题色 —— */
   --color-primary: #1a1a2e;
   --color-accent: #d4a055;
+  --color-accent-dark: #b8851e;
   --color-bg: #0f0f1a;
   --color-card: #1e1e2f;
   --color-text: #e0d6c6;
   --color-text-secondary: #8a8a9a;
   --color-success: #4a9d5f;
   --color-danger: #c44d4d;
+  --color-warning: #f59e0b;
   --color-border: #2a2a3e;
+
+  /* —— 间距节奏 (4px 基准) —— */
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 40px;
+  --space-3xl: 48px;
+
+  /* —— 字体节奏 —— */
+  --font-xs: 20px;
+  --font-sm: 22px;
+  --font-base: 26px;
+  --font-md: 28px;
+  --font-lg: 30px;
+  --font-xl: 34px;
+  --font-2xl: 38px;
+  --font-3xl: 44px;
+  --font-hero: 52px;
+
+  /* —— 圆角节奏 —— */
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-2xl: 32px;
+  --radius-full: 999px;
+
+  /* —— 阴影 —— */
+  --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.25);
+  --shadow-accent: 0 8px 24px rgba(212, 160, 85, 0.28);
+  --shadow-glow: 0 0 18px rgba(212, 160, 85, 0.45);
+
+  /* —— 过渡 —— */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 0.15s;
+  --duration-normal: 0.25s;
+  --duration-slow: 0.4s;
 
   background-color: #0f0f1a;
   color: #e0d6c6;
   font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
   font-size: 28px;
+  line-height: 1.6;
+}
+
+/* ======================================================
+   公共工具类 — 减少各页面重复定义
+   ====================================================== */
+
+/* 通用卡片 */
+.card {
+  background: var(--color-card);
+  border-radius: var(--radius-xl);
+  padding: var(--space-lg) var(--space-lg);
+  border: 1px solid var(--color-border);
+  margin-bottom: var(--space-lg);
+}
+
+/* 卡片标题（金色） */
+.card-title {
+  display: block;
+  font-size: var(--font-lg);
+  font-weight: bold;
+  color: var(--color-accent);
+  margin-bottom: var(--space-lg);
+}
+
+/* 分区标题（带左侧竖线） */
+.section-heading {
+  display: flex;
+  align-items: center;
+  font-size: var(--font-md);
+  font-weight: bold;
+  color: var(--color-text);
+
+  &::before {
+    content: "";
+    width: 6px;
+    height: 28px;
+    border-radius: 3px;
+    background: var(--color-accent);
+    margin-right: 14px;
+    flex-shrink: 0;
+  }
+}
+
+/* 语义徽章 */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 20px;
+  border-radius: var(--radius-full);
+  font-size: var(--font-sm);
+  font-weight: bold;
+
+  &.badge-success {
+    background: rgba(74, 157, 95, 0.18);
+    color: var(--color-success);
+  }
+
+  &.badge-danger {
+    background: rgba(196, 77, 77, 0.18);
+    color: var(--color-danger);
+  }
+
+  &.badge-accent {
+    background: rgba(212, 160, 85, 0.18);
+    color: var(--color-accent);
+  }
+
+  &.badge-warning {
+    background: rgba(245, 158, 11, 0.18);
+    color: var(--color-warning);
+  }
+}
+
+/* 通用 Chip / Tag */
+.chip {
+  padding: 8px 20px;
+  border-radius: var(--radius-full);
+  font-size: var(--font-sm);
+
+  &.chip-success {
+    background: rgba(74, 157, 95, 0.16);
+    border: 1px solid rgba(74, 157, 95, 0.5);
+    color: var(--color-success);
+  }
+
+  &.chip-danger {
+    background: rgba(196, 77, 77, 0.16);
+    border: 1px solid rgba(196, 77, 77, 0.5);
+    color: var(--color-danger);
+  }
+
+  &.chip-accent {
+    background: rgba(212, 160, 85, 0.16);
+    border: 1px solid rgba(212, 160, 85, 0.5);
+    color: var(--color-accent);
+  }
+}
+
+/* 主按钮 */
+.btn-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-lg);
+  background: linear-gradient(135deg, var(--color-accent), var(--color-accent-dark));
+  border-radius: var(--radius-md);
+  font-size: var(--font-xl);
+  color: #fff;
+  font-weight: bold;
+  transition: opacity var(--duration-fast) ease, transform var(--duration-fast) ease;
+
+  &:active {
+    opacity: 0.85;
+    transform: scale(0.97);
+  }
+}
+
+/* 通用输入框 */
+.input {
+  width: 100%;
+  padding: 20px 24px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: var(--radius-md);
+  font-size: var(--font-md);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  transition: border-color var(--duration-fast) ease;
+
+  &:focus {
+    border-color: var(--color-accent);
+  }
+}
+
+/* 水墨分隔线 */
+.ink-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--color-border) 20%,
+    var(--color-border) 80%,
+    transparent 100%
+  );
+}
+
+/* ======================================================
+   全局触摸反馈 — 可点击元素按下态
+   ====================================================== */
+
+/* 通用 active 反馈（给带 onClick 的容器加 class="tappable"） */
+.tappable {
+  transition: opacity var(--duration-fast) ease, transform var(--duration-fast) ease;
+
+  &:active {
+    opacity: 0.8;
+    transform: scale(0.97);
+  }
+}
+
+/* 页面通用过渡入场 */
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-enter {
+  animation: pageFadeIn var(--duration-slow) var(--ease-out) both;
 }

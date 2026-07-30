@@ -4,6 +4,7 @@
   justify-content: center;
   align-items: center;
   flex-shrink: 0;
+  transition: transform var(--duration-normal) var(--ease-out);
 
   .score-ring-inner {
     border-radius: 50%;
@@ -20,18 +21,8 @@
   }
 
   .score-ring-label {
-    font-size: 24px;
+    font-size: var(--font-sm, 22px);
     color: var(--color-text-secondary, #8a8a9a);
     margin-top: 4px;
-  }
-}
-.score-ring {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
-  svg {
-    max-width: 100%;
-    height: auto;
   }
 }

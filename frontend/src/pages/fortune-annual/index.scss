@@ -1,0 +1,175 @@
+.annual-page {
+  min-height: 100vh;
+  background: var(--color-bg);
+  padding: var(--space-lg) var(--space-md);
+
+  .loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 300px;
+    color: var(--color-text);
+  }
+
+  .loading.loading-taiji {
+    height: 100vh;
+  }
+
+  .header-card {
+    background: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    padding: var(--space-xl);
+    text-align: center;
+    margin-bottom: var(--space-lg);
+
+    .year-title {
+      color: var(--color-accent);
+      font-size: 36px;
+      font-weight: bold;
+    }
+
+    .ganzhi {
+      color: var(--color-text-secondary);
+      font-size: var(--font-base);
+      margin: 10px 0;
+    }
+
+    .score {
+      font-size: 72px;
+      color: var(--color-accent);
+      font-weight: bold;
+    }
+
+    .tone {
+      color: var(--color-text);
+      font-size: var(--font-md);
+      margin-top: 10px;
+    }
+  }
+
+  .keywords {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    justify-content: center;
+    margin: var(--space-lg) 0;
+
+    .keyword {
+      padding: var(--space-xs) 20px;
+      background: rgba(212, 160, 85, 0.2);
+      color: var(--color-accent);
+      border-radius: var(--radius-lg);
+      font-size: 24px;
+    }
+  }
+
+  .monthly-card {
+    background: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    padding: var(--space-xl);
+    margin-bottom: var(--space-lg);
+
+    .card-title {
+      color: var(--color-accent);
+      font-size: var(--font-lg);
+      font-weight: bold;
+      margin-bottom: var(--space-lg);
+    }
+
+    .month-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: var(--space-md);
+
+      .month-name {
+        width: 80px;
+        color: var(--color-text);
+        font-size: 24px;
+      }
+
+      .month-bar {
+        flex: 1;
+        height: 12px;
+        background: var(--color-border);
+        border-radius: 6px;
+        margin: 0 var(--space-md);
+        overflow: hidden;
+
+        .fill {
+          height: 100%;
+          background: linear-gradient(90deg, var(--color-accent), var(--color-accent-dark));
+          border-radius: 6px;
+          transition: width var(--duration-normal) var(--ease-out);
+        }
+      }
+
+      .month-score {
+        width: 50px;
+        text-align: right;
+        color: var(--color-accent);
+        font-size: 24px;
+      }
+    }
+  }
+
+  .warning-card {
+    background: rgba(196, 77, 77, 0.1);
+    border: 1px solid rgba(196, 77, 77, 0.3);
+    border-radius: var(--radius-xl);
+    padding: var(--space-xl);
+    margin-bottom: var(--space-lg);
+
+    .card-title {
+      color: var(--color-danger);
+      font-size: var(--font-lg);
+      font-weight: bold;
+      margin-bottom: var(--space-lg);
+    }
+
+    .warning-item {
+      color: var(--color-text);
+      font-size: var(--font-base);
+      margin-bottom: var(--space-sm);
+      padding-left: var(--space-lg);
+      position: relative;
+
+      &::before {
+        content: "\2022";
+        position: absolute;
+        left: 0;
+        color: var(--color-danger);
+      }
+    }
+  }
+
+  .remedy-card {
+    background: rgba(74, 157, 95, 0.1);
+    border: 1px solid rgba(74, 157, 95, 0.3);
+    border-radius: var(--radius-xl);
+    padding: var(--space-xl);
+
+    .card-title {
+      color: var(--color-success);
+      font-size: var(--font-lg);
+      font-weight: bold;
+      margin-bottom: var(--space-lg);
+    }
+
+    .remedy-item {
+      color: var(--color-text);
+      font-size: var(--font-base);
+      margin-bottom: var(--space-sm);
+      padding-left: var(--space-lg);
+      position: relative;
+
+      &::before {
+        content: "\2022";
+        position: absolute;
+        left: 0;
+        color: var(--color-success);
+      }
+    }
+  }
+}

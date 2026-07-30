@@ -1,0 +1,796 @@
+.report-page {
+  min-height: 100vh;
+  background: var(--color-bg);
+  padding: var(--space-lg) var(--space-md);
+
+  .loading-box,
+  .empty-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-top: 200px;
+
+    .loading-text,
+    .empty-text {
+      color: var(--color-accent);
+      font-size: var(--font-lg);
+      margin-bottom: var(--space-md);
+    }
+
+    .loading-sub {
+      color: var(--color-text-secondary);
+      font-size: 24px;
+    }
+  }
+
+  .section-card {
+    background: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    padding: var(--space-xl);
+    margin-bottom: var(--space-lg);
+
+    .section-title {
+      display: block;
+      color: var(--color-accent);
+      font-size: var(--font-lg);
+      font-weight: bold;
+      margin-bottom: var(--space-lg);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid rgba(212, 160, 85, 0.2);
+    }
+
+    .sub-title {
+      display: block;
+      color: rgba(212, 160, 85, 0.8);
+      font-size: var(--font-base);
+      font-weight: bold;
+      margin-bottom: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+
+    .section-content {
+      color: var(--color-text);
+      font-size: var(--font-base);
+      line-height: 1.8;
+    }
+
+    /* 格局五维分析 */
+    .geju-header {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+
+      .ge-name {
+        color: var(--color-accent);
+        font-size: 36px;
+        font-weight: bold;
+      }
+
+      .ge-level {
+        color: rgba(212, 160, 85, 0.7);
+        font-size: 24px;
+        padding: 6px var(--space-md);
+        background: rgba(212, 160, 85, 0.1);
+        border-radius: var(--radius-lg);
+      }
+    }
+
+    .geju-dimensions {
+      .dimension-item {
+        margin-bottom: var(--space-md);
+        padding-bottom: var(--space-md);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+
+        &:last-child {
+          border-bottom: none;
+          margin-bottom: 0;
+          padding-bottom: 0;
+        }
+
+        .dim-label {
+          display: block;
+          color: var(--color-text-secondary);
+          font-size: var(--font-sm);
+          margin-bottom: var(--space-xs);
+        }
+
+        .dim-value {
+          display: block;
+          color: var(--color-text);
+          font-size: var(--font-base);
+          line-height: 1.6;
+        }
+      }
+    }
+
+    .yongshen-box {
+      display: flex;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+
+      .ys-item {
+        flex: 1;
+        background: rgba(212, 160, 85, 0.08);
+        border-radius: var(--radius-sm);
+        padding: 14px;
+        text-align: center;
+
+        .ys-label {
+          display: block;
+          color: var(--color-text-secondary);
+          font-size: var(--font-xs);
+          margin-bottom: 6px;
+        }
+
+        .ys-value {
+          display: block;
+          color: var(--color-accent);
+          font-size: var(--font-md);
+          font-weight: bold;
+        }
+      }
+    }
+
+    /* 大运走势 */
+    .dayun-item {
+      padding: var(--space-md) 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+
+      &:last-child {
+        border-bottom: none;
+      }
+
+      .dayun-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: var(--space-xs);
+
+        .dayun-gz {
+          color: var(--color-text);
+          font-size: var(--font-md);
+          font-weight: bold;
+        }
+
+        .dayun-age {
+          color: rgba(212, 160, 85, 0.7);
+          font-size: 24px;
+        }
+      }
+
+      .dayun-comment {
+        display: block;
+        color: var(--color-text);
+        font-size: 24px;
+        line-height: 1.5;
+      }
+    }
+
+    /* 流年详批 */
+    .year-overview {
+      .year-title {
+        display: block;
+        color: var(--color-text);
+        font-size: var(--font-xl);
+        font-weight: bold;
+        margin-bottom: var(--space-md);
+      }
+
+      .year-score-box {
+        display: flex;
+        align-items: center;
+        gap: var(--space-sm);
+        margin-bottom: var(--space-md);
+
+        .score-label {
+          color: var(--color-text-secondary);
+          font-size: 24px;
+        }
+
+        .score-value {
+          color: var(--color-accent);
+          font-size: 36px;
+          font-weight: bold;
+        }
+      }
+
+      .base-tone {
+        display: block;
+        color: var(--color-text);
+        font-size: var(--font-base);
+        line-height: 1.6;
+        margin-bottom: var(--space-md);
+      }
+
+      .keywords {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+
+        .keyword-tag {
+          color: var(--color-accent);
+          font-size: var(--font-sm);
+          padding: 6px var(--space-md);
+          background: rgba(212, 160, 85, 0.1);
+          border: 1px solid rgba(212, 160, 85, 0.3);
+          border-radius: var(--radius-lg);
+        }
+      }
+    }
+
+    /* 犯太岁提醒 */
+    .taisui-box {
+      background: rgba(196, 77, 77, 0.1);
+      border: 1px solid rgba(196, 77, 77, 0.3);
+      border-radius: var(--radius-md);
+      padding: var(--space-lg);
+      margin-top: var(--space-lg);
+
+      .taisui-title {
+        display: block;
+        color: var(--color-danger);
+        font-size: var(--font-base);
+        font-weight: bold;
+        margin-bottom: var(--space-sm);
+      }
+
+      .taisui-type {
+        display: inline-block;
+        color: var(--color-danger);
+        font-size: 24px;
+        margin-right: var(--space-sm);
+        margin-bottom: var(--space-xs);
+        padding: 4px var(--space-sm);
+        background: rgba(196, 77, 77, 0.15);
+        border-radius: var(--space-xs);
+      }
+
+      .remedies {
+        margin-top: var(--space-md);
+        padding-top: var(--space-md);
+        border-top: 1px solid rgba(196, 77, 77, 0.2);
+
+        .remedy-title {
+          display: block;
+          color: var(--color-text);
+          font-size: 24px;
+          font-weight: bold;
+          margin-bottom: 10px;
+        }
+
+        .remedy-item {
+          display: block;
+          color: var(--color-text);
+          font-size: 24px;
+          line-height: 1.8;
+        }
+      }
+    }
+
+    /* 月度运势 */
+    .monthly-section {
+      .month-item {
+        margin-bottom: var(--space-md);
+
+        .month-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-bottom: var(--space-xs);
+
+          .month-name {
+            color: var(--color-text);
+            font-size: 24px;
+          }
+
+          .month-score {
+            color: var(--color-accent);
+            font-size: 24px;
+            font-weight: bold;
+          }
+        }
+
+        .month-bar {
+          height: 8px;
+          background: var(--color-border);
+          border-radius: 4px;
+          overflow: hidden;
+          margin-bottom: var(--space-xs);
+
+          .month-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--color-accent), var(--color-accent-dark));
+            border-radius: 4px;
+            transition: width var(--duration-normal) ease;
+          }
+        }
+
+        .month-advice {
+          display: block;
+          color: var(--color-text-secondary);
+          font-size: var(--font-sm);
+          line-height: 1.5;
+        }
+      }
+    }
+
+    /* 幸运指南 */
+    .lucky-section {
+      .lucky-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: var(--space-sm);
+
+        .lucky-item {
+          background: rgba(212, 160, 85, 0.08);
+          border-radius: var(--radius-sm);
+          padding: var(--space-md);
+          text-align: center;
+
+          .lucky-label {
+            display: block;
+            color: var(--color-text-secondary);
+            font-size: var(--font-xs);
+            margin-bottom: var(--space-xs);
+          }
+
+          .lucky-value {
+            display: block;
+            color: var(--color-accent);
+            font-size: 24px;
+            font-weight: bold;
+          }
+        }
+      }
+    }
+
+    /* 综合总结 */
+    &.summary-card {
+      background: linear-gradient(
+        135deg,
+        rgba(212, 160, 85, 0.12),
+        rgba(212, 160, 85, 0.04)
+      );
+      border: 1px solid rgba(212, 160, 85, 0.2);
+
+      .summary-content {
+        color: var(--color-text);
+        font-size: var(--font-base);
+        line-height: 1.9;
+        white-space: pre-wrap;
+      }
+    }
+
+    /* 十年趋势 */
+    .decade-chart {
+      .decade-item {
+        display: flex;
+        align-items: center;
+        gap: var(--space-sm);
+        margin-bottom: var(--space-sm);
+
+        .decade-year {
+          color: var(--color-text-secondary);
+          font-size: var(--font-sm);
+          width: 80px;
+          flex-shrink: 0;
+        }
+
+        .decade-bar {
+          flex: 1;
+          height: 12px;
+          background: var(--color-border);
+          border-radius: 6px;
+          overflow: hidden;
+
+          .decade-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--color-success), var(--color-accent));
+            border-radius: 6px;
+            transition: width var(--duration-normal) var(--ease-out);
+          }
+        }
+
+        .decade-score {
+          color: var(--color-accent);
+          font-size: var(--font-sm);
+          font-weight: bold;
+          width: 40px;
+          text-align: right;
+          flex-shrink: 0;
+        }
+      }
+    }
+
+    /* 卡片内容 */
+    .card-block {
+      margin-bottom: var(--space-lg);
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+
+      .card-block-title {
+        display: block;
+        color: var(--color-text);
+        font-size: var(--font-md);
+        font-weight: bold;
+        margin-bottom: 10px;
+      }
+
+      .card-block-content {
+        color: var(--color-text);
+        font-size: var(--font-base);
+        line-height: 1.7;
+      }
+    }
+
+    /* 信息网格 */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-md);
+
+      .info-item {
+        background: rgba(255, 255, 255, 0.04);
+        border-radius: var(--radius-sm);
+        padding: var(--space-md);
+
+        .info-label {
+          display: block;
+          color: var(--color-text-secondary);
+          font-size: var(--font-sm);
+          margin-bottom: var(--space-xs);
+        }
+
+        .info-value {
+          display: block;
+          color: var(--color-text);
+          font-size: var(--font-md);
+          font-weight: bold;
+        }
+      }
+    }
+
+    /* 大运（第二组） */
+    .dayun-item {
+      padding: var(--space-md) 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+
+      &:last-child {
+        border-bottom: none;
+      }
+
+      .dayun-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: var(--space-xs);
+
+        .dayun-gz {
+          color: var(--color-text);
+          font-size: var(--font-md);
+          font-weight: bold;
+        }
+
+        .dayun-score {
+          color: var(--color-accent);
+          font-size: var(--font-base);
+        }
+      }
+
+      .dayun-desc {
+        color: var(--color-text-secondary);
+        font-size: 24px;
+        line-height: 1.5;
+      }
+    }
+  }
+
+  /* 免责声明 */
+  .disclaimer {
+    padding: var(--space-lg);
+    margin-top: 10px;
+
+    .disclaimer-text {
+      display: block;
+      color: var(--color-text-secondary);
+      font-size: var(--font-xs);
+      line-height: 1.6;
+      text-align: center;
+    }
+  }
+
+  // 分享按钮
+  .share-btn-box {
+    display: flex;
+    justify-content: center;
+    margin-bottom: var(--space-lg);
+
+    .share-btn {
+      background: linear-gradient(135deg, var(--color-accent), var(--color-accent-dark));
+      padding: var(--space-md) var(--space-xl);
+      border-radius: var(--radius-full);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(212, 160, 85, 0.3);
+
+      .share-btn-text {
+        color: #fff;
+        font-size: var(--font-md);
+        font-weight: 600;
+        letter-spacing: 2px;
+      }
+    }
+  }
+
+  // 分享卡片弹窗
+  .share-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: var(--space-lg);
+  }
+
+  .share-modal {
+    width: 100%;
+    max-width: 375px;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
+  .share-card-preview {
+    background: #f5f5dc;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+
+    .sc-header {
+      background: linear-gradient(135deg, #1a1a2e 0%, #2a1a0e 100%);
+      padding: 32px 24px 24px;
+      text-align: center;
+      position: relative;
+
+      &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: radial-gradient(circle at 30% 50%, rgba(212,160,85,0.15) 0%, transparent 50%),
+                    radial-gradient(circle at 70% 50%, rgba(212,160,85,0.1) 0%, transparent 50%);
+      }
+
+      .sc-brand {
+        color: #d4a055;
+        font-size: 28px;
+        letter-spacing: 4px;
+        margin-bottom: 8px;
+        position: relative;
+        display: block;
+      }
+
+      .sc-title {
+        color: #ffd700;
+        font-size: 48px;
+        font-weight: 700;
+        letter-spacing: 6px;
+        margin-bottom: 4px;
+        position: relative;
+        display: block;
+      }
+
+      .sc-subtitle {
+        color: rgba(255,255,255,0.6);
+        font-size: 24px;
+        letter-spacing: 2px;
+        position: relative;
+        display: block;
+      }
+    }
+
+    .sc-body {
+      padding: 24px;
+
+      .sc-score-section {
+        text-align: center;
+        margin-bottom: 24px;
+
+        .sc-score-label {
+          color: #666;
+          font-size: 24px;
+          margin-bottom: 8px;
+          display: block;
+        }
+
+        .sc-score-row {
+          display: flex;
+          align-items: baseline;
+          justify-content: center;
+
+          .sc-score-value {
+            color: #d4a055;
+            font-size: 96px;
+            font-weight: 700;
+            line-height: 1;
+          }
+
+          .sc-score-unit {
+            color: #666;
+            font-size: 28px;
+            margin-left: 4px;
+          }
+        }
+
+        .sc-year-info {
+          color: #333;
+          font-size: 26px;
+          margin-top: 8px;
+          display: block;
+        }
+      }
+
+      .sc-divider {
+        height: 1px;
+        background: rgba(0,0,0,0.1);
+        margin: 20px 0;
+      }
+
+      .sc-highlight-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 20px;
+
+        .sc-highlight-item {
+          flex: 1;
+          min-width: calc(50% - 6px);
+          background: rgba(212,160,85,0.08);
+          border-radius: 12px;
+          padding: 14px;
+          text-align: center;
+
+          .sc-highlight-label {
+            color: #666;
+            font-size: 22px;
+            margin-bottom: 6px;
+            display: block;
+          }
+
+          .sc-highlight-value {
+            color: #333;
+            font-size: 26px;
+            font-weight: 600;
+            display: block;
+          }
+        }
+      }
+
+      .sc-keywords {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: center;
+        margin-bottom: 20px;
+
+        .sc-keyword-tag {
+          color: #d4a055;
+          font-size: 24px;
+          padding: 5px 14px;
+          background: rgba(212,160,85,0.12);
+          border: 1px solid rgba(212,160,85,0.3);
+          border-radius: 20px;
+        }
+      }
+
+      .sc-summary {
+        color: #333;
+        font-size: 26px;
+        line-height: 1.7;
+        text-align: center;
+        display: block;
+      }
+    }
+
+    .sc-footer {
+      background: rgba(212,160,85,0.06);
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      .sc-footer-brand {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        .sc-footer-logo {
+          width: 56px;
+          height: 56px;
+          border-radius: 50%;
+          background: linear-gradient(135deg, #d4a055, #b8851e);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+
+          .sc-footer-logo-text {
+            color: #1a1a2e;
+            font-size: 28px;
+            font-weight: 700;
+          }
+        }
+
+        .sc-footer-text-box {
+          .sc-footer-name {
+            color: #333;
+            font-size: 26px;
+            font-weight: 600;
+            display: block;
+          }
+
+          .sc-footer-desc {
+            color: #666;
+            font-size: 22px;
+            display: block;
+          }
+        }
+      }
+
+      .sc-qr-placeholder {
+        width: 96px;
+        height: 96px;
+        background: rgba(0,0,0,0.1);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        .sc-qr-text {
+          color: #666;
+          font-size: 20px;
+        }
+      }
+    }
+  }
+
+  .share-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: var(--space-lg);
+
+    .share-action-btn {
+      flex: 1;
+      background: var(--color-accent);
+      padding: var(--space-md);
+      border-radius: var(--radius-lg);
+      text-align: center;
+
+      .share-action-text {
+        color: #fff;
+        font-size: var(--font-md);
+        font-weight: 600;
+      }
+
+      &.share-action-close {
+        background: rgba(255,255,255,0.1);
+        border: 1px solid var(--color-border);
+
+        .share-action-text {
+          color: var(--color-text);
+        }
+      }
+    }
+  }
+}

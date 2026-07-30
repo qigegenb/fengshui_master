@@ -3,6 +3,10 @@ import devConfig from "./dev";
 import prodConfig from "./prod";
 
 export default defineConfig(async (merge) => {
+  // 按平台分离输出目录，避免多端构建产物互相覆盖：
+  // weapp -> dist（对应 project.config.json 的 miniprogramRoot: "dist/"）
+  // tt -> dist-tt、xhs -> dist-xhs、h5 -> dist-h5
+  const platform = process.env.TARO_ENV || "weapp";
   const basedConfig = {
     projectName: "fengshui-frontend",
     date: "2024-1-1",
@@ -14,7 +18,7 @@ export default defineConfig(async (merge) => {
       828: 2.34 / 2,
     },
     sourceRoot: "src",
-    outputRoot: "dist",
+    outputRoot: platform === "weapp" ? "dist" : `dist-${platform}`,
     plugins: ["@tarojs/plugin-platform-xhs"],
     defineConstants: {},
     copy: { patterns: [], options: {} },

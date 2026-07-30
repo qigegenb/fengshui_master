@@ -10,6 +10,14 @@
   text-align: center;
   color: var(--color-text-secondary);
   font-size: 32px;
+
+  &.loading-taiji {
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
 }
 
 .page-scroll {

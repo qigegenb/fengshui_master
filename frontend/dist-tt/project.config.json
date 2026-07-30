@@ -1,0 +1,13 @@
+{
+  "miniprogramRoot": "./",
+  "projectname": "fengshui-master",
+  "description": "风生水起 - 抖音小程序",
+  "appid": "",
+  "setting": {
+    "urlCheck": false,
+    "es6": false,
+    "postcss": false,
+    "minified": false
+  },
+  "compileType": "miniprogram"
+}

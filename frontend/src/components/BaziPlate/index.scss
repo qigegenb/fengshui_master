@@ -1,8 +1,8 @@
 .bazi-plate {
   background: var(--color-card);
-  border-radius: 20px;
-  padding: 32px 24px;
-  margin-bottom: 24px;
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl) var(--space-lg);
+  margin-bottom: var(--space-lg);
 
   .plate-row {
     display: flex;
@@ -13,42 +13,43 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 16px 24px;
-    border-radius: 16px;
+    padding: var(--space-md) var(--space-lg);
+    border-radius: var(--radius-md);
     min-width: 120px;
 
     &.day-col {
-      background: rgba(197, 160, 71, 0.12);
+      background: rgba(212, 160, 85, 0.12);
 
-      .col-gan, .col-zhi {
+      .col-gan,
+      .col-zhi {
         color: var(--color-accent);
       }
     }
 
     .col-label {
-      font-size: 24px;
+      font-size: var(--font-sm);
       color: var(--color-text-secondary);
-      margin-bottom: 12px;
+      margin-bottom: var(--space-sm);
     }
 
     .col-gan {
-      font-size: 48px;
+      font-size: var(--font-3xl);
       font-weight: bold;
       color: var(--color-text);
       line-height: 1.2;
     }
 
     .col-zhi {
-      font-size: 48px;
+      font-size: var(--font-3xl);
       font-weight: bold;
       color: var(--color-text);
       line-height: 1.2;
     }
 
     .col-nayin {
-      font-size: 20px;
+      font-size: var(--font-xs);
       color: var(--color-text-secondary);
-      margin-top: 8px;
+      margin-top: var(--space-xs);
     }
   }
 
@@ -56,18 +57,18 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    margin-top: 24px;
-    padding-top: 20px;
+    margin-top: var(--space-lg);
+    padding-top: var(--space-lg);
     border-top: 1px solid var(--color-border);
 
     .dm-label {
-      font-size: 26px;
+      font-size: var(--font-base);
       color: var(--color-text-secondary);
-      margin-right: 12px;
+      margin-right: var(--space-sm);
     }
 
     .dm-value {
-      font-size: 32px;
+      font-size: var(--space-xl);
       font-weight: bold;
       color: var(--color-accent);
     }

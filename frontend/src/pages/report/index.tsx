@@ -10,10 +10,12 @@
 
 import { useState, useEffect } from "react";
 import { View, Text, Input, ScrollView } from "@tarojs/components";
-import Taro from "@tarojs/taro";
+import Taro, { useRouter } from "@tarojs/taro";
 import { api } from "../../services/api";
 import { useStore } from "../../stores";
+import { useShare } from "../../hooks/useShare";
 import ScoreRing from "../../components/ScoreRing";
+import TaijiLoader from "../../components/TaijiLoader";
 import "./index.scss";
 
 interface PalaceIssue {
@@ -68,6 +70,9 @@ interface HouseMatchData {
   compatibility_detail?: string;
   auspicious_directions?: string[];
   inauspicious_directions?: string[];
+  分析?: string;
+  概述?: string;
+  简述?: string;
 }
 
 interface ReportCard {
@@ -226,15 +231,43 @@ export default function Report() {
   const [askResult, setAskResult] = useState<string | null>(null);
   const [palaceDetail, setPalaceDetail] = useState<Palace | null>(null);
   const { birthTime, isMale, doorDirection, floorPlanData, reportData, reportId, setReport: saveReport } = useStore();
+  const router = useRouter();
+
+  // 接通转发/朋友圈分享（path 带报告 id，接收者可直接复看）
+  useShare(() => ({
+    title: report
+      ? `我的家居风水报告：综合评分${report.summary?.score ?? ""}分`
+      : "风生水起 · 家居风水报告",
+    path: report ? `/pages/report/index?id=${report.report_id}` : "/pages/index/index",
+  }));
 
   useEffect(() => {
-    if (reportData && reportId) {
+    const sharedId = router.params.id;
+    if (reportData && reportId && (!sharedId || sharedId === reportId)) {
+      // 本人刚生成的报告，直接用本地数据
       setReport(reportData as ReportData);
       setLoading(false);
+    } else if (sharedId) {
+      // 分享回流：接收者本地无数据，按 id 拉取
+      loadSharedReport(sharedId);
     } else {
       generateReport();
     }
   }, []);
+
+  const loadSharedReport = async (id: string) => {
+    setLoading(true);
+    try {
+      const result = await api.getReport(id);
+      saveReport(result.report_id, result);
+      setReport(result as unknown as ReportData);
+    } catch (err) {
+      console.error(err);
+      Taro.showToast({ title: "报告不存在或已过期", icon: "none" });
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const generateReport = async () => {
     if (!birthTime) {
@@ -250,6 +283,7 @@ export default function Report() {
         is_male: isMale,
         door_direction: doorDirection,
         rooms_annotation: fpData?.rooms as Array<{ name: string; polygon: number[][] }> | undefined,
+        openid: Taro.getStorageSync("openid") || "",
       });
       saveReport(result.report_id, result);
       setReport(result);
@@ -280,8 +314,8 @@ export default function Report() {
   if (loading)
     return (
       <View className="report-page">
-        <View className="loading">
-          <Text>大师正在推演...</Text>
+        <View className="loading loading-taiji">
+          <TaijiLoader text="天机推演中..." subText="结合八字与宅盘深度演算" />
         </View>
       </View>
     );
@@ -393,9 +427,9 @@ export default function Report() {
               </View>
             )}
             <Text className="compat-tip">
-              {hmMatched
+              {hm.分析 || hm.概述 || hm.简述 || (hmMatched
                 ? `您的命卦属${hm.life_group || ""}，与当前${hm.house_gua || fa?.house_gua || ""}宅相配，居住气场和谐。`
-                : `您的命卦属${hm.life_group || ""}，宜住${(hm.life_group || "").includes("东") ? "东四宅（门朝" + EAST_DOOR_DIRS.join("/") + "）" : "西四宅（门朝" + WEST_DOOR_DIRS.join("/") + "）"}，可通过床位/办公桌朝向吉方位来调和。`}
+                : `您的命卦属${hm.life_group || ""}，宜住${(hm.life_group || "").includes("东") ? "东四宅（门朝" + EAST_DOOR_DIRS.join("/") + "）" : "西四宅（门朝" + WEST_DOOR_DIRS.join("/") + "）"}，可通过床位/办公桌朝向吉方位来调和。`)}
             </Text>
           </View>
         )}

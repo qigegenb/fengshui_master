@@ -58,6 +58,28 @@
   border: 1px solid var(--color-border);
 }
 
+.gender-switch {
+  display: flex;
+  gap: 24px;
+
+  .gender-btn {
+    flex: 1;
+    text-align: center;
+    padding: 24px;
+    background: var(--color-card);
+    border-radius: 16px;
+    font-size: 32px;
+    color: var(--color-text-secondary);
+    border: 2px solid var(--color-border);
+
+    &.active {
+      background: rgba(212, 160, 85, 0.15);
+      color: var(--color-accent);
+      border-color: var(--color-accent);
+    }
+  }
+}
+
 .submit-btn {
   margin-top: 40px;
   text-align: center;
@@ -67,18 +89,6 @@
   font-size: 34px;
   color: #fff;
   font-weight: bold;
-}
-
-.skip-btn {
-  margin-top: 24px;
-  text-align: center;
-  padding: 20px;
-  font-size: 28px;
-  color: var(--color-text-secondary);
-
-  Text {
-    color: var(--color-text-secondary);
-  }
 }
 
 .picker-arrow {

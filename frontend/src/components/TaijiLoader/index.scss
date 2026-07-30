@@ -1,0 +1,165 @@
+/**
+ * 太极加载动画样式
+ * 纯 CSS 绘制太极：左右渐变分阴阳 + 上下半圆凸成 S 曲线 + 双鱼眼
+ * 配色沿用暗金主题：阳面 --color-accent(金)，阴面 --color-primary(墨)
+ */
+
+.taiji-loader {
+  /* 太极直径，sm 覆写为 48px */
+  --tj: 160px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  &.sm {
+    --tj: 48px;
+  }
+}
+
+.taiji-stage {
+  position: relative;
+  width: var(--tj);
+  height: var(--tj);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 金色径向光晕 - 呼吸缩放 */
+.taiji-glow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--tj) * 1.7);
+  height: calc(var(--tj) * 1.7);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(212, 160, 85, 0.32) 0%,
+    rgba(212, 160, 85, 0.12) 40%,
+    transparent 70%
+  );
+  animation: taiji-glow 2.4s ease-in-out infinite;
+}
+
+/* 虚线轨道环 - 反向慢速旋转 */
+.taiji-orbit {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--tj) * 1.32);
+  height: calc(var(--tj) * 1.32);
+  border: 1px dashed rgba(212, 160, 85, 0.45);
+  border-radius: 50%;
+  animation: taiji-orbit 6s linear infinite;
+}
+
+/* 太极本体 - 匀速自转 */
+.taiji {
+  position: relative;
+  width: var(--tj);
+  height: var(--tj);
+  border-radius: 50%;
+  background: linear-gradient(to right, var(--color-accent) 50%, var(--color-primary) 50%);
+  box-shadow: 0 0 calc(var(--tj) * 0.16) rgba(212, 160, 85, 0.28);
+  animation: taiji-spin 2.4s linear infinite;
+}
+
+/* S 曲线半圆凸 */
+.taiji-half {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(var(--tj) / 2);
+  height: calc(var(--tj) / 2);
+  border-radius: 50%;
+
+  &.top {
+    top: 0;
+    background: var(--color-accent);
+  }
+
+  &.bottom {
+    bottom: 0;
+    background: var(--color-primary);
+  }
+}
+
+/* 双鱼眼 */
+.taiji-eye {
+  position: absolute;
+  left: 50%;
+  width: calc(var(--tj) / 8);
+  height: calc(var(--tj) / 8);
+  border-radius: 50%;
+
+  &.dark {
+    top: calc(var(--tj) / 4);
+    transform: translate(-50%, -50%);
+    background: var(--color-primary);
+  }
+
+  &.light {
+    top: calc(var(--tj) * 3 / 4);
+    transform: translate(-50%, -50%);
+    background: var(--color-accent);
+  }
+}
+
+/* 文案 */
+.taiji-text {
+  margin-top: 44px;
+  font-size: 32px;
+  letter-spacing: 4px;
+  color: var(--color-accent);
+  animation: taiji-pulse 1.6s ease-in-out infinite;
+}
+
+.taiji-sub {
+  margin-top: 14px;
+  font-size: 24px;
+  color: var(--color-text-secondary);
+  animation: taiji-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes taiji-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes taiji-glow {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(0.88);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.1);
+    opacity: 1;
+  }
+}
+
+@keyframes taiji-orbit {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(-360deg);
+  }
+}
+
+@keyframes taiji-pulse {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}

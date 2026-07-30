@@ -8,6 +8,7 @@ import { View, Text, Input, ScrollView } from "@tarojs/components";
 import Taro from "@tarojs/taro";
 import { api } from "../../services/api";
 import { useStore } from "../../stores";
+import TaijiLoader from "../../components/TaijiLoader";
 import "./index.scss";
 
 interface ChatMsg {
@@ -80,8 +81,9 @@ export default function Ask() {
         {loading && (
           <View className="chat-bubble master">
             <Text className="avatar">师</Text>
-            <View className="bubble-content typing">
-              <Text>大师正在推演...</Text>
+            <View className="bubble-content typing typing-taiji">
+              <TaijiLoader size="sm" />
+              <Text>正在推演...</Text>
             </View>
           </View>
         )}

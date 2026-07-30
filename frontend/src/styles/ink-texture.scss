@@ -23,15 +23,3 @@
   background-image:
     radial-gradient(ellipse at 50% 0%, rgba(197, 160, 71, 0.03) 0%, transparent 100%);
 }
-
-/* 分隔线 - 模拟水墨笔触 */
-.ink-divider {
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    var(--color-border) 20%,
-    var(--color-border) 80%,
-    transparent 100%
-  );
-}

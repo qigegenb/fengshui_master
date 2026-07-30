@@ -29,6 +29,21 @@ ASK_SYSTEM_PROMPT = (
     "回答要简洁、通俗易懂、给出实用建议。不要输出任何规则编号。"
 )
 
+MARRIAGE_SYSTEM_PROMPT = (
+    "你是一位资深命理师，精通八字姻缘分析。根据确定性引擎计算的姻缘数据"
+    "（配偶星、配偶宫、命局特征、未来逐年姻缘信号与评分），用通俗易懂的大白话生成姻缘解读。\n\n"
+    "要求：\n"
+    "1. 用大白话，让不懂命理的人也能看明白；术语要配解释（如配偶星=男命的妻星/女命的夫星，配偶宫=日支代表婚姻宫位）\n"
+    "2. 绝对不要输出任何规则编号\n"
+    "3. 文案走「传统文化参考」而非「命运定论」，不绝对承诺婚期，避免'一定''必定'类措辞\n"
+    "4. 措辞个性化，紧密结合具体的配偶星、配偶宫、最佳年份与信号展开，避免模板套话\n"
+    "5. 重要：直接输出纯 JSON 对象本身，不要用 markdown 代码块包裹，不要加任何前后说明文字\n"
+    "6. year_comments 只针对数据中给出的 best_years 年份生成点评，key 为年份字符串\n\n"
+    '输出JSON格式：\n'
+    '{"natal_reading": "命局姻缘大白话解读", "summary": "整体姻缘运势总结", '
+    '"advice": ["建议1", "建议2"], "year_comments": {"2027": "该年大白话点评"}}'
+)
+
 
 def build_report_messages(context: str, user_brief: str = "") -> list[dict]:
     """构建报告生成的 LLM 消息。"""
@@ -51,4 +66,29 @@ def build_ask_messages(report_context_json: str, question: str) -> list[dict]:
             "role": "user",
             "content": f"已有报告:\n{report_context_json[:2000]}\n\n用户追问: {question}",
         },
+    ]
+
+
+def build_marriage_messages(engine_result: dict) -> list[dict]:
+    """构建姻缘润色的 LLM 消息。
+
+    只传入关键字段（配偶星/配偶宫/命局/逐年预测/最佳年），控制 token。
+    """
+    import json
+
+    brief = {
+        "spouse_star": engine_result.get("spouse_star", ""),
+        "spouse_palace": engine_result.get("spouse_palace", ""),
+        "natal_analysis": engine_result.get("natal_analysis", {}),
+        "best_years": engine_result.get("best_years", []),
+        "yearly_predictions": engine_result.get("yearly_predictions", []),
+    }
+    data_json = json.dumps(brief, ensure_ascii=False)
+    user_prompt = (
+        f"以下是确定性引擎计算的姻缘数据:\n{data_json}\n\n"
+        f"请生成大白话姻缘解读。"
+    )
+    return [
+        {"role": "system", "content": MARRIAGE_SYSTEM_PROMPT},
+        {"role": "user", "content": user_prompt},
     ]

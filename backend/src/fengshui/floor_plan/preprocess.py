@@ -59,4 +59,5 @@ def preprocess_image(image_path: str) -> dict:
         "contours": contours,
         "width": width,
         "height": height,
+        "bgr": img,  # 保留原图供颜色/纹理分割兜底
     }

@@ -9,7 +9,7 @@ import os
 import time
 
 from .context import load_knowledge_base, build_context
-from .prompt import build_report_messages, build_ask_messages
+from .prompt import build_report_messages, build_ask_messages, build_marriage_messages
 from .llm import call_llm, call_llm_text
 
 
@@ -30,6 +30,7 @@ class ReportAgent:
         engine_result: dict,
         rules_traced: list[str],
         user_brief: str = "",
+        tier: str = "pro",
     ) -> dict:
         """生成分段结构化报告。
 
@@ -46,6 +47,7 @@ class ReportAgent:
                     messages,
                     api_key=self.llm_api_key,
                     base_url=self.llm_base_url,
+                    tier=tier,
                 )
                 if llm_response:
                     # 解析成功的结构化 JSON 才直接采用
@@ -67,10 +69,25 @@ class ReportAgent:
 
         cards = []
 
-        # 八字卡片
+        # 八字卡片：用中文大白话格式化，避免把后端原始字段直接展示给用户
         bazi = structured.get("bazi", {})
         if bazi:
-            cards.append({"type": "bazi", "title": "命主分析", "data": bazi})
+            four = bazi.get("four_pillars", {})
+            wuxing_count = bazi.get("wuxing_count", {}) or {}
+            favor = bazi.get("favorable_elements", []) or []
+            favor_unique: list = []
+            for el in favor:
+                if el and el not in favor_unique:
+                    favor_unique.append(el)
+            bazi_card: dict = {
+                "日主": bazi.get("day_master_name", ""),
+                "四柱": " ".join([four.get("year", ""), four.get("month", ""), four.get("day", ""), four.get("hour", "")]).strip(),
+                "身强弱": bazi.get("strength", ""),
+                "喜用神": "、".join(favor_unique),
+            }
+            if wuxing_count:
+                bazi_card["五行分布"] = "；".join(f"{k}：{v:.1f}" for k, v in wuxing_count.items())
+            cards.append({"type": "bazi", "title": "命主分析", "data": bazi_card})
 
         # 宅命相配卡片
         bazhai = structured.get("bazhai", {})
@@ -163,8 +180,33 @@ class ReportAgent:
 
         return "，".join(parts)
 
-    def ask(self, report_context: dict, question: str) -> dict:
-        """追问接口: 带原始报告上下文继续作答。"""
+    def polish_marriage(self, engine_result: dict, tier: str = "pro") -> dict:
+        """LLM 润色姻缘时机结果。
+
+        无 Key / 调用失败 / 返回不可解析时, 降级返回引擎自带的规则兜底文案。
+        只覆盖大白话字段(natal_reading/summary/advice/year_comments), 结构化数据不动。
+        """
+        fallback = {
+            k: engine_result.get(k)
+            for k in ("natal_reading", "summary", "advice", "year_comments")
+        }
+        if not self.llm_api_key:
+            return fallback
+        try:
+            messages = build_marriage_messages(engine_result)
+            resp = call_llm(
+                messages,
+                api_key=self.llm_api_key,
+                base_url=self.llm_base_url,
+                tier=tier,
+            )
+            if resp and "_raw_text" not in resp:
+                return {**fallback, **{k: resp[k] for k in fallback if resp.get(k)}}
+        except Exception:
+            pass
+        return fallback
+
+    def ask(self, report_context: dict, question: str, tier: str = "pro") -> dict:
         report_id = report_context.get("report_id", "r_unknown")
 
         if self.llm_api_key:
@@ -175,6 +217,7 @@ class ReportAgent:
                     messages,
                     api_key=self.llm_api_key,
                     base_url=self.llm_base_url,
+                    tier=tier,
                 )
                 if answer:
                     return {"report_id": report_id, "answer": answer}

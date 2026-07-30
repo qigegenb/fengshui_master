@@ -25,7 +25,11 @@ def detect_walls(processed: dict) -> list[dict]:
     walls = []
     if lines is not None:
         for line in lines:
-            x1, y1, x2, y2 = line[0]
+            # OpenCV 5.x 返回 (N, 4)，旧版返回 (N, 1, 4)，统一展平后取前 4 个值
+            pts = np.asarray(line).reshape(-1)
+            if pts.size < 4:
+                continue
+            x1, y1, x2, y2 = pts[:4]
             angle = np.degrees(np.arctan2(y2 - y1, x2 - x1))
             walls.append({
                 "start": [int(x1), int(y1)],

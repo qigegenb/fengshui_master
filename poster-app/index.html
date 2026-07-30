@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>東方風水美學講座</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* 设计稿配色 token（r/g/b 0~1 → hex） */
+      --bg-top:    #0E1B26;  /* r0.055 g0.106 b0.149 */
+      --bg-bottom: #0A141E;  /* r0.039 g0.078 b0.118 */
+      --gold:      #C9A24B;  /* r0.788 g0.635 b0.294 */
+      --cream:     #EFE7D6;  /* 副标题 / 信息行 */
+      --cream-soft:#E8DEC9;  /* 引言行 */
+      --seal-red:  #9E3B30;  /* 朱红方印 */
+
+      --font-serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+      --font-sans:  "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #060B11;
+      overflow: hidden;
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 画布：严格 1080×1620 原始像素 */
+    .stage {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 1080px;
+      height: 1620px;
+      transform-origin: center center;
+
+      /* 设计稿：GRADIENT_LINEAR 左→右 #0E1B26 → #0A141E */
+      background: linear-gradient(to right, var(--bg-top) 0%, var(--bg-bottom) 100%);
+
+      /* 2px 金边，strokeAlign INSIDE → border-box */
+      border: 2px solid var(--gold);
+
+      /* vertical flex · CENTER/CENTER · padding 130/100 · gap 0 */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 130px 100px;
+      gap: 0;
+    }
+
+    /* —— Top Group（vertical, gap 24, CENTER） —— */
+    .top-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      width: 100%;
+    }
+    .taiji {
+      width: 88px;
+      height: 88px;
+    }
+    .taiji svg { display: block; width: 100%; height: 100%; }
+    .top-label {
+      font-family: var(--font-sans);
+      font-weight: 500;
+      font-size: 36px;
+      line-height: 1.4;
+      color: var(--gold);
+      text-align: center;
+    }
+
+    /* —— Spacer A: 80 —— */
+    .spacer-a { width: 100%; height: 80px; }
+
+    /* —— Hero Group（vertical, gap 28, CENTER） —— */
+    .hero-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+      width: 100%;
+    }
+    .title {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 180px;
+      line-height: 1.05;
+      color: var(--gold);
+      text-align: center;
+    }
+    .subtitle {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: 64px;
+      line-height: 1.15;
+      color: var(--cream);
+      text-align: center;
+    }
+    .divider {
+      width: 340px;
+      height: 3px;
+      background: var(--gold);
+    }
+
+    /* —— Spacer B: 60 —— */
+    .spacer-b { width: 100%; height: 60px; }
+
+    /* —— Intro Line —— */
+    .intro {
+      font-family: var(--font-sans);
+      font-weight: 400;
+      font-size: 36px;
+      line-height: 52px;
+      color: var(--cream-soft);
+      text-align: center;
+      width: 100%;
+    }
+
+    /* —— Spacer C: 60 —— */
+    .spacer-c { width: 100%; height: 60px; }
+
+    /* —— Info Group（vertical, gap 22, CENTER） —— */
+    .info-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+      width: 100%;
+    }
+    .info-line {
+      font-family: var(--font-sans);
+      font-weight: 400;
+      font-size: 32px;
+      line-height: 1.4;
+      color: var(--cream);
+      text-align: center;
+    }
+
+    /* —— Spacer D: 70 —— */
+    .spacer-d { width: 100%; height: 70px; }
+
+    /* —— Seal（110×110, radius 10, fill 朱红, 2px 金边, center） —— */
+    .seal {
+      width: 110px;
+      height: 110px;
+      border-radius: 10px;
+      background: var(--seal-red);
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .seal-text {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 36px;
+      line-height: 1;
+      color: var(--cream);
+    }
+  </style>
+</head>
+<body>
+  <div class="stage" role="img" aria-label="東方風水美學講座海報">
+    <div class="top-group">
+      <div class="taiji">
+        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="50" cy="50" r="48" stroke="#C9A24B" stroke-width="2"/>
+          <path d="M50 2 a24 24 0 0 1 0 48 a24 24 0 0 0 0 48 a48 48 0 0 1 0 -96 z" fill="#C9A24B"/>
+          <circle cx="50" cy="26" r="8" fill="#0E1B26"/>
+          <circle cx="50" cy="74" r="8" fill="#C9A24B"/>
+        </svg>
+      </div>
+      <div class="top-label">東方國學 · 風水文化</div>
+    </div>
+
+    <div class="spacer-a"></div>
+
+    <div class="hero-group">
+      <div class="title">風水</div>
+      <div class="subtitle">東方生活美學講座</div>
+      <div class="divider"></div>
+    </div>
+
+    <div class="spacer-b"></div>
+
+    <div class="intro">觀天之道，執天之行，順應自然，安居樂業。</div>
+
+    <div class="spacer-c"></div>
+
+    <div class="info-group">
+      <div class="info-line">時間　2026.08.16　周日 14:00</div>
+      <div class="info-line">地點　城市文化會館 · 三樓報告廳</div>
+      <div class="info-line">主辦　東方生活美學研究院</div>
+    </div>
+
+    <div class="spacer-d"></div>
+
+    <div class="seal">
+      <div class="seal-text">東方</div>
+    </div>
+  </div>
+
+  <script>
+    // 等比缩放：严格保留 1080×1620 原始画布，整体适配视口居中
+    (function () {
+      var stage = document.querySelector('.stage');
+      function fit() {
+        var s = Math.min(window.innerWidth / 1080, window.innerHeight / 1620);
+        stage.style.transform = 'translate(-50%, -50%) scale(' + s + ')';
+      }
+      fit();
+      window.addEventListener('resize', fit);
+      window.addEventListener('orientationchange', fit);
+    })();
+  </script>
+</body>
+</html>

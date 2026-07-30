@@ -1,0 +1,192 @@
+.naming-page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, var(--color-primary) 0%, var(--color-bg) 100%);
+  padding: var(--space-lg) var(--space-md);
+
+  // ── Form Card ──────────────────────────────────────────
+  .form-card {
+    background: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    padding: var(--space-xl);
+    margin-bottom: var(--space-lg);
+
+    .card-title {
+      color: var(--color-accent);
+      font-size: var(--font-lg);
+      font-weight: bold;
+      margin-bottom: var(--space-lg);
+    }
+
+    .form-row {
+      display: flex;
+      gap: var(--space-lg);
+      margin-bottom: var(--space-lg);
+
+      .form-item {
+        flex: 1;
+
+        .label {
+          color: var(--color-text);
+          font-size: var(--font-md);
+          margin-bottom: var(--space-sm);
+        }
+
+        .input {
+          width: 100%;
+          height: 70px;
+          background: var(--color-card);
+          border: 1px solid var(--color-border);
+          border-radius: var(--radius-sm);
+          padding: 0 var(--space-md);
+          color: var(--color-text);
+          font-size: var(--font-base);
+        }
+      }
+    }
+  }
+
+  // ── Submit Button ──────────────────────────────────────
+  .submit-btn {
+    width: 100%;
+    height: 80px;
+    background: linear-gradient(90deg, var(--color-accent), var(--color-accent-dark));
+    border-radius: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-primary);
+    font-size: var(--font-lg);
+    font-weight: bold;
+    margin-bottom: var(--space-lg);
+    cursor: pointer;
+    transition: opacity 0.2s ease, transform 0.15s ease;
+
+    &:active {
+      opacity: 0.85;
+      transform: scale(0.98);
+    }
+  }
+
+  // ── Result Card ────────────────────────────────────────
+  .result-card {
+    background: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    padding: var(--space-xl);
+    margin-bottom: var(--space-lg);
+
+    .card-title {
+      color: var(--color-accent);
+      font-size: var(--font-lg);
+      font-weight: bold;
+      margin-bottom: var(--space-lg);
+    }
+
+    // Score display
+    .score-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: var(--space-lg);
+
+      .score {
+        font-size: 64px;
+        color: var(--color-accent);
+        font-weight: bold;
+        margin-right: var(--space-md);
+      }
+
+      .level {
+        color: var(--color-text);
+        font-size: var(--font-base);
+      }
+    }
+
+    // Wuge (五格) grid
+    .wuge-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+
+      .wuge-item {
+        text-align: center;
+        padding: var(--space-sm) 0;
+        background: rgba(255, 255, 255, 0.04);
+        border-radius: var(--radius-sm);
+        cursor: pointer;
+        transition: background 0.2s ease;
+
+        &:active {
+          background: rgba(255, 255, 255, 0.1);
+        }
+
+        .wuge-name {
+          color: var(--color-text-secondary);
+          font-size: var(--font-xs);
+        }
+
+        .wuge-num {
+          color: var(--color-text);
+          font-size: var(--font-base);
+          font-weight: bold;
+          margin: 6px 0;
+        }
+
+        .wuge-jx {
+          font-size: var(--font-xs);
+
+          &.ji {
+            color: var(--color-success);
+          }
+
+          &.xiong {
+            color: var(--color-danger);
+          }
+
+          &.banji {
+            color: var(--color-accent);
+          }
+        }
+      }
+    }
+
+    // Sancai (三才) section
+    .sancai {
+      text-align: center;
+      margin-bottom: var(--space-lg);
+
+      .config {
+        color: var(--color-text);
+        font-size: var(--font-xl);
+        font-weight: bold;
+        margin-bottom: var(--space-sm);
+      }
+
+      .desc {
+        color: var(--color-text-secondary);
+        font-size: var(--font-md);
+        line-height: 1.5;
+      }
+    }
+
+    // Evaluation list
+    .evaluation {
+      .eval-item {
+        color: var(--color-text);
+        font-size: var(--font-base);
+        margin-bottom: var(--space-sm);
+        padding-left: var(--space-lg);
+        position: relative;
+
+        &::before {
+          content: "\2022";
+          position: absolute;
+          left: 0;
+          color: var(--color-accent);
+        }
+      }
+    }
+  }
+}

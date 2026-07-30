@@ -1,18 +1,18 @@
 .wuxing-radar {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  padding: 16px 8px;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-xs);
 
   .wx-bar-row {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: var(--space-md);
   }
 
   .wx-bar-label {
     width: 48px;
-    font-size: 28px;
+    font-size: var(--font-md);
     color: var(--color-text);
     text-align: center;
     flex-shrink: 0;
@@ -20,34 +20,23 @@
 
   .wx-bar-track {
     flex: 1;
-    height: 24px;
-    border-radius: 12px;
+    height: var(--space-lg);
+    border-radius: var(--space-sm);
     background: rgba(255, 255, 255, 0.06);
     overflow: hidden;
   }
 
   .wx-bar-fill {
     height: 100%;
-    border-radius: 12px;
-    transition: width 0.6s ease;
+    border-radius: var(--space-sm);
+    transition: width var(--duration-slow) var(--ease-out);
   }
 
   .wx-bar-value {
     width: 72px;
-    font-size: 26px;
+    font-size: var(--font-base);
     color: var(--color-text-secondary);
     text-align: right;
     flex-shrink: 0;
-  }
-}
-.wuxing-radar {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 16px;
-
-  svg {
-    max-width: 100%;
-    height: auto;
   }
 }

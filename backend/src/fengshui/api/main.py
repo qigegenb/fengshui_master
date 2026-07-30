@@ -10,6 +10,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 from fastapi import FastAPI, Request, Response
 from .routes import router
+from .db import init_db
 
 # 加载 .env 文件（backend/.env）
 load_dotenv(Path(__file__).resolve().parents[3] / ".env")
@@ -43,6 +44,9 @@ def create_app() -> FastAPI:
         version="0.1.0",
     )
     app.include_router(router, prefix="/api/v1")
+
+    # 初始化 SQLite (建表, 幂等)
+    init_db()
 
     # 限流中间件
     @app.middleware("http")

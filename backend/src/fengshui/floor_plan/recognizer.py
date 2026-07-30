@@ -7,6 +7,29 @@ import math
 from typing import Optional
 
 
+def _to_native(obj):
+    """递归将 numpy 类型转为 Python 原生类型，确保响应可被 JSON 序列化。
+
+    OpenCV/numpy 计算产生的 int32/float32 等无法被 Pydantic 直接序列化，
+    在识别结果出口统一转换，避免遗漏。
+    """
+    import numpy as np
+
+    if isinstance(obj, dict):
+        return {k: _to_native(v) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return [_to_native(v) for v in obj]
+    if isinstance(obj, np.integer):
+        return int(obj)
+    if isinstance(obj, np.floating):
+        return float(obj)
+    if isinstance(obj, np.bool_):
+        return bool(obj)
+    if isinstance(obj, np.ndarray):
+        return _to_native(obj.tolist())
+    return obj
+
+
 class FloorPlanRecognizer:
     """户型图识别引擎。
 
@@ -67,7 +90,7 @@ class FloorPlanRecognizer:
                 eight_palaces[palace]["missing_severity"] = mc.get("severity", "")
 
         # 房间分割
-        rooms = segment_rooms(processed, outline, rooms_annotation)
+        rooms = segment_rooms(processed, outline, rooms_annotation, image_path)
 
         # 大门位置 (近似: 外轮廓上最接近朝向的点)
         main_door = {
@@ -75,7 +98,7 @@ class FloorPlanRecognizer:
             "direction": door_direction,
         }
 
-        return {
+        return _to_native({
             "outline_polygon": outline,
             "center": center,
             "main_door": main_door,
@@ -84,7 +107,7 @@ class FloorPlanRecognizer:
             "rooms": rooms,
             "walls": walls,
             "image_size": {"width": processed.get("width", 0), "height": processed.get("height", 0)},
-        }
+        })
 
     def _find_door_position(self, outline: list, direction: str, center: list) -> list:
         """根据大门朝向, 在外轮廓上找最接近的点。"""

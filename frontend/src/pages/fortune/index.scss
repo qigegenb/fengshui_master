@@ -1,0 +1,242 @@
+.fortune-page {
+  min-height: 100vh;
+  background: var(--color-bg);
+  padding: var(--space-lg);
+
+  .loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 300px;
+    color: var(--color-text);
+    font-size: var(--font-md);
+
+    &.loading-taiji {
+        height: 100vh;
+    }
+  }
+
+  .score-card {
+    background: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    padding: var(--space-2xl);
+    text-align: center;
+    margin-bottom: var(--space-xl);
+
+    .date-info {
+      color: var(--color-text-secondary);
+      font-size: var(--font-base);
+      margin-bottom: var(--space-lg);
+    }
+
+    .score-ring {
+      width: 200px;
+      height: 200px;
+      margin: 0 auto var(--space-lg);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: conic-gradient(var(--color-accent) 0%, var(--color-accent) var(--score-percent), var(--color-card) var(--score-percent));
+
+      .score-inner {
+        width: 160px;
+        height: 160px;
+        border-radius: 50%;
+        background: var(--color-primary);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+
+        .score-value {
+          font-size: 64px;
+          font-weight: bold;
+          color: var(--color-accent);
+        }
+
+        .score-label {
+          font-size: var(--font-sm);
+          color: var(--color-text-secondary);
+        }
+      }
+    }
+
+    .summary {
+      color: var(--color-text);
+      font-size: var(--font-md);
+      line-height: 1.6;
+      margin-top: var(--space-lg);
+    }
+  }
+
+  .dimensions-card {
+    background: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    padding: var(--space-xl);
+    margin-bottom: var(--space-xl);
+
+    .card-title {
+      color: var(--color-accent);
+      font-size: var(--font-lg);
+      font-weight: bold;
+      margin-bottom: var(--space-lg);
+    }
+
+    .dimension-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: var(--space-lg);
+
+      .dim-label {
+        width: 100px;
+        color: var(--color-text);
+        font-size: var(--font-base);
+      }
+
+      .dim-bar {
+        flex: 1;
+        height: 16px;
+        background: var(--color-card);
+        border: 1px solid var(--color-border);
+        border-radius: 8px;
+        overflow: hidden;
+        margin: 0 var(--space-lg);
+
+        .dim-fill {
+          height: 100%;
+          background: linear-gradient(90deg, var(--color-accent), var(--color-accent-dark));
+          border-radius: 8px;
+          transition: width 0.5s ease;
+        }
+      }
+
+      .dim-score {
+        width: 60px;
+        text-align: right;
+        color: var(--color-accent);
+        font-size: var(--font-base);
+        font-weight: bold;
+      }
+    }
+  }
+
+  .yiji-card {
+    background: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    padding: var(--space-xl);
+    margin-bottom: var(--space-xl);
+    transition: transform 0.15s ease, opacity 0.15s ease;
+
+    &:active {
+      transform: scale(0.98);
+      opacity: 0.9;
+    }
+
+    .card-title {
+      color: var(--color-accent);
+      font-size: var(--font-lg);
+      font-weight: bold;
+      margin-bottom: var(--space-lg);
+    }
+
+    .yi-section, .ji-section {
+      margin-bottom: var(--space-lg);
+
+      .section-label {
+        font-size: var(--font-base);
+        margin-bottom: var(--space-sm);
+
+        &.yi { color: var(--color-success); }
+        &.ji { color: var(--color-danger); }
+      }
+
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-sm);
+
+        .tag {
+          padding: var(--space-xs) var(--space-lg);
+          border-radius: var(--radius-lg);
+          font-size: var(--font-sm);
+          transition: transform 0.15s ease, opacity 0.15s ease;
+
+          &:active {
+            transform: scale(0.95);
+            opacity: 0.8;
+          }
+
+          &.yi-tag {
+            background: color-mix(in srgb, var(--color-success) 20%, transparent);
+            color: var(--color-success);
+          }
+
+          &.ji-tag {
+            background: color-mix(in srgb, var(--color-danger) 20%, transparent);
+            color: var(--color-danger);
+          }
+        }
+      }
+    }
+  }
+
+  .lucky-card {
+    background: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    padding: var(--space-xl);
+    transition: transform 0.15s ease, opacity 0.15s ease;
+
+    &:active {
+      transform: scale(0.98);
+      opacity: 0.9;
+    }
+
+    .card-title {
+      color: var(--color-accent);
+      font-size: var(--font-lg);
+      font-weight: bold;
+      margin-bottom: var(--space-lg);
+    }
+
+    .lucky-items {
+      display: flex;
+      justify-content: space-around;
+
+      .lucky-item {
+        text-align: center;
+
+        .lucky-value {
+          font-size: var(--font-xl);
+          color: var(--color-text);
+          font-weight: bold;
+          margin-bottom: var(--space-xs);
+        }
+
+        .lucky-label {
+          font-size: var(--font-sm);
+          color: var(--color-text-secondary);
+        }
+      }
+    }
+  }
+}
+
+.fortune-page .poster-btn {
+  margin: var(--space-lg) 0 var(--space-xl);
+  padding: 22px 0;
+  text-align: center;
+  border-radius: 48px;
+  border: 1px solid rgba(212, 160, 85, 0.5);
+  color: var(--color-accent);
+  font-size: 28px;
+  letter-spacing: 2px;
+
+  &:active {
+    opacity: 0.8;
+  }
+}

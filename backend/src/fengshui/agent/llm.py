@@ -26,6 +26,44 @@ def _extract_content(message: dict) -> str:
     return content
 
 
+def _parse_json(content: str):
+    """解析 LLM 返回的 JSON，兼容 markdown 代码块包裹及前后多余文字。
+
+    大模型经常把 JSON 包在 ```json ... ``` 代码块里，或在前后加说明文字，
+    直接 json.loads 会失败。这里逐层剥离后再解析，失败返回 None。
+    """
+    text = (content or "").strip()
+    if not text:
+        return None
+
+    # 1. 去除 markdown 代码块包裹 (```json ... ``` 或 ``` ... ```)
+    if text.startswith("```"):
+        text = text[3:]
+        # 去掉 ```json / ```JSON 等语言标记行
+        if text.lstrip().lower().startswith("json"):
+            text = text.lstrip()[4:]
+        text = text.strip()
+        if text.endswith("```"):
+            text = text[:-3].strip()
+
+    # 2. 直接尝试解析
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError:
+        pass
+
+    # 3. 截取第一个 { 到最后一个 } 之间的子串再试 (容忍前后说明文字)
+    start = text.find("{")
+    end = text.rfind("}")
+    if start != -1 and end > start:
+        try:
+            return json.loads(text[start:end + 1])
+        except json.JSONDecodeError:
+            pass
+
+    return None
+
+
 def _build_payload(
     model: str,
     messages: list[dict],
@@ -43,6 +81,15 @@ def _build_payload(
     return payload
 
 
+def _resolve_model(model: str | None, tier: str) -> str:
+    """根据 tier 选择模型：fast=便宜快速，pro=质量优先。"""
+    if model:
+        return model
+    if tier == "fast":
+        return os.getenv("LLM_MODEL_FAST", "") or os.getenv("LLM_MODEL", "gpt-4o-mini")
+    return os.getenv("LLM_MODEL_PRO", "") or os.getenv("LLM_MODEL", "gpt-4o-mini")
+
+
 def call_llm(
     messages: list[dict],
     api_key: str | None = None,
@@ -51,6 +98,7 @@ def call_llm(
     temperature: float = 0.7,
     max_tokens: int = 4000,
     timeout: int = 90,
+    tier: str = "pro",
 ) -> dict | None:
     """调用 LLM (OpenAI 兼容接口)。
 
@@ -67,7 +115,7 @@ def call_llm(
 
         url = base_url or os.getenv("LLM_BASE_URL", "") or "https://api.openai.com/v1"
         url = f"{url.rstrip('/')}/chat/completions"
-        mdl = model or os.getenv("LLM_MODEL", "gpt-4o-mini")
+        mdl = _resolve_model(model, tier)
         payload = _build_payload(mdl, messages, temperature, max_tokens)
 
         with httpx.Client(timeout=timeout) as client:
@@ -88,11 +136,11 @@ def call_llm(
             data = resp.json()
             content = _extract_content(data["choices"][0]["message"])
 
-            # 尝试解析 JSON
-            try:
-                return json.loads(content)
-            except json.JSONDecodeError:
-                return {"_raw_text": content}
+            # 尝试解析 JSON (容忍代码块包裹/前后多余文字)
+            parsed = _parse_json(content)
+            if parsed is not None:
+                return parsed
+            return {"_raw_text": content}
 
     except Exception:
         return None
@@ -106,6 +154,7 @@ def call_llm_text(
     temperature: float = 0.7,
     max_tokens: int = 1000,
     timeout: int = 60,
+    tier: str = "pro",
 ) -> str | None:
     """调用 LLM 并返回原始文本 (用于追问场景)。"""
     key = api_key or os.getenv("LLM_API_KEY", "")
@@ -117,7 +166,7 @@ def call_llm_text(
 
         url = base_url or os.getenv("LLM_BASE_URL", "") or "https://api.openai.com/v1"
         url = f"{url.rstrip('/')}/chat/completions"
-        mdl = model or os.getenv("LLM_MODEL", "gpt-4o-mini")
+        mdl = _resolve_model(model, tier)
         payload = _build_payload(mdl, messages, temperature, max_tokens)
 
         with httpx.Client(timeout=timeout) as client:

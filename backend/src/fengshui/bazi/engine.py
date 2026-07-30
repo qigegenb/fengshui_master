@@ -114,15 +114,20 @@ class BaZiEngine:
         }
 
     def _calc_favor(self, day_xing: str, strength: str) -> list[str]:
-        """简化版喜用神: 弱则喜生我/同类, 旺则喜克我/我生。"""
+        """简化版喜用神：弱则喜生我/同类，旺则喜克我/我生/我克，中和喜通关。"""
         from .wuxing import SHENG, KE
 
+        if not day_xing:
+            return []
+
         if strength in ("偏弱",):
-            # 喜同类(比劫) + 生我(印)
-            return [day_xing, SHENG.get(day_xing, "")] if day_xing else [day_xing]
+            # 喜同类（比劫）+ 生我（印）
+            return [day_xing, SHENG.get(day_xing, "")]
         elif strength in ("偏旺",):
-            # 喜克我(官杀) + 我生(食伤) + 我克(财)
-            return [KE.get(day_xing, ""), SHENG.get(day_xing, ""), KE.get(day_xing, "")]
+            # 喜克我（官杀）+ 我生（食伤）+ 我克（财）
+            # KE 字典：key 克 value；因此克我者 = 满足 KE[e] == day_xing 的 e
+            inverse_ke = next((k for k, v in KE.items() if v == day_xing), "")
+            return [inverse_ke, SHENG.get(day_xing, ""), KE.get(day_xing, "")]
         else:
-            # 中和: 喜通通关
+            # 中和：喜通关，用日主 + 生我
             return [day_xing, SHENG.get(day_xing, "")]

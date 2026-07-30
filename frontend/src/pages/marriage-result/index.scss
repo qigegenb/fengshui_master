@@ -1,0 +1,230 @@
+.marriage-result-page {
+  min-height: 100vh;
+  background: var(--color-bg);
+  padding: var(--space-lg) var(--space-md) 60px;
+
+  .loading-wrap {
+    padding-top: 200px;
+  }
+
+  .empty {
+    text-align: center;
+    color: var(--color-text-secondary);
+    font-size: var(--font-md);
+    padding-top: 200px;
+  }
+
+  // 配偶星 / 配偶宫
+  .star-palace {
+    display: flex;
+    gap: var(--space-lg);
+    margin-bottom: var(--space-lg);
+
+    .sp-card {
+      flex: 1;
+      background: rgba(212, 160, 85, 0.1);
+      border: 1px solid rgba(212, 160, 85, 0.3);
+      border-radius: var(--radius-lg);
+      padding: 26px var(--space-lg);
+      text-align: center;
+      transition: transform var(--duration-fast) ease, opacity var(--duration-fast) ease;
+
+      &:active {
+        transform: scale(0.96);
+        opacity: 0.85;
+      }
+
+      .sp-term {
+        display: block;
+        color: var(--color-text-secondary);
+        font-size: 24px;
+        margin-bottom: 10px;
+      }
+
+      .sp-value {
+        display: block;
+        color: var(--color-accent);
+        font-size: var(--font-3xl);
+        font-weight: bold;
+        margin-bottom: 10px;
+      }
+
+      .sp-plain {
+        display: block;
+        color: var(--color-text-secondary);
+        font-size: var(--font-sm);
+        line-height: 1.4;
+      }
+    }
+  }
+
+  .section-card,
+  .best-card {
+    background: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-xl) var(--space-lg);
+    margin-bottom: var(--space-lg);
+
+    .card-title {
+      display: block;
+      color: var(--color-accent);
+      font-size: var(--font-lg);
+      font-weight: bold;
+      margin-bottom: var(--space-lg);
+    }
+
+    .reading-text {
+      display: block;
+      color: var(--color-text);
+      font-size: var(--font-md);
+      line-height: 1.7;
+    }
+
+    .advice-item {
+      display: block;
+      color: var(--color-text);
+      font-size: 27px;
+      line-height: 1.6;
+      margin-bottom: var(--space-sm);
+    }
+  }
+
+  // 最佳姻缘年
+  .best-card {
+    background: linear-gradient(
+      135deg,
+      rgba(212, 160, 85, 0.18),
+      rgba(212, 160, 85, 0.08)
+    );
+    border: 1px solid rgba(212, 160, 85, 0.4);
+
+    .best-years {
+      display: flex;
+      gap: var(--space-lg);
+      flex-wrap: wrap;
+
+      .best-year {
+        background: linear-gradient(90deg, var(--color-accent), var(--color-accent-dark));
+        color: var(--color-primary);
+        font-size: var(--font-xl);
+        font-weight: bold;
+        padding: 14px 34px;
+        border-radius: var(--radius-full);
+        transition: transform var(--duration-fast) ease, opacity var(--duration-fast) ease;
+
+        &:active {
+          transform: scale(0.95);
+          opacity: 0.85;
+        }
+      }
+    }
+  }
+
+  // 逐年预测
+  .year-item {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 22px var(--space-lg);
+    margin-bottom: var(--space-md);
+    transition: transform var(--duration-fast) ease, opacity var(--duration-fast) ease;
+
+    &:active {
+      transform: scale(0.98);
+      opacity: 0.9;
+    }
+
+    &.best {
+      background: rgba(212, 160, 85, 0.12);
+      border: 1px solid rgba(212, 160, 85, 0.4);
+    }
+
+    .year-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      .year-left {
+        display: flex;
+        align-items: baseline;
+        gap: 14px;
+
+        .year-num {
+          color: var(--color-text);
+          font-size: var(--font-xl);
+          font-weight: bold;
+        }
+
+        .year-gz {
+          color: var(--color-text-secondary);
+          font-size: 24px;
+        }
+      }
+
+      .year-score {
+        padding: 6px 18px;
+        border-radius: var(--radius-xl);
+        font-size: 24px;
+
+        &.level-strong {
+          background: rgba(212, 160, 85, 0.25);
+          color: var(--color-warning);
+        }
+
+        &.level-mid {
+          background: rgba(255, 255, 255, 0.12);
+          color: var(--color-text);
+        }
+
+        &.level-weak {
+          background: rgba(255, 255, 255, 0.06);
+          color: var(--color-text-secondary);
+        }
+      }
+    }
+
+    .signals {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+
+      .signal-tag {
+        background: rgba(212, 160, 85, 0.15);
+        color: var(--color-accent);
+        font-size: var(--font-sm);
+        padding: 6px var(--space-md);
+        border-radius: var(--radius-lg);
+      }
+    }
+
+    .year-comment {
+      display: block;
+      color: var(--color-text-secondary);
+      font-size: 25px;
+      line-height: 1.6;
+      margin-top: 14px;
+    }
+  }
+
+  // 免责声明
+  .disclaimer {
+    margin-top: var(--space-md);
+    text-align: center;
+
+    .disclaimer-text {
+      display: block;
+      color: var(--color-text-secondary);
+      font-size: var(--font-sm);
+      line-height: 1.6;
+      margin-bottom: var(--space-sm);
+    }
+
+    .classic {
+      display: block;
+      color: rgba(212, 160, 85, 0.4);
+      font-size: var(--font-sm);
+    }
+  }
+}

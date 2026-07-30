@@ -10,6 +10,18 @@
   color: var(--color-text-secondary);
 }
 
+.empty-cta {
+  margin: 48px auto 0;
+  width: 320px;
+  padding: 24px 0;
+  text-align: center;
+  border-radius: 48px;
+  background: linear-gradient(135deg, #d4a055, #b8813c);
+  color: #1a1410;
+  font-size: 30px;
+  font-weight: 600;
+}
+
 /* ===== 白话解读卡 ===== */
 .reading {
   background: linear-gradient(160deg, var(--color-card), rgba(212, 160, 85, 0.08));

@@ -57,6 +57,13 @@
     &.typing {
       color: var(--color-text-secondary);
       font-style: italic;
+
+      &.typing-taiji {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        font-style: normal;
+      }
     }
   }
 }

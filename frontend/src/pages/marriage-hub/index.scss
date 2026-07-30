@@ -1,0 +1,79 @@
+.hub-page {
+  min-height: 100vh;
+  background: var(--color-bg);
+  padding: 40px 32px;
+}
+
+.hub-header {
+  text-align: center;
+  margin-bottom: 48px;
+  padding-top: 32px;
+
+  .hub-title {
+    display: block;
+    font-size: 36px;
+    font-weight: bold;
+    color: var(--color-accent);
+    letter-spacing: 4px;
+  }
+
+  .hub-sub {
+    display: block;
+    margin-top: 12px;
+    font-size: 24px;
+    color: var(--color-text-secondary);
+  }
+}
+
+.hub-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.hub-card {
+  display: flex;
+  align-items: center;
+  padding: 32px 28px;
+  background: var(--color-card);
+  border-radius: 24px;
+  border: 1px solid var(--color-border);
+
+  .hub-card-icon {
+    width: 80px;
+    height: 80px;
+    line-height: 80px;
+    text-align: center;
+    font-size: 36px;
+    color: var(--color-accent);
+    background: rgba(212, 160, 85, 0.1);
+    border-radius: 22px;
+    margin-right: 24px;
+    flex-shrink: 0;
+  }
+
+  .hub-card-body {
+    flex: 1;
+  }
+
+  .hub-card-title {
+    display: block;
+    font-size: 32px;
+    font-weight: bold;
+    color: var(--color-text);
+  }
+
+  .hub-card-desc {
+    display: block;
+    margin-top: 8px;
+    font-size: 24px;
+    color: var(--color-text-secondary);
+  }
+
+  .hub-card-arrow {
+    font-size: 40px;
+    color: var(--color-text-secondary);
+    line-height: 1;
+    flex-shrink: 0;
+  }
+}

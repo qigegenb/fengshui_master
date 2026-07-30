@@ -1,0 +1,157 @@
+/* 首页今日运势卡 — 深色金边风格，与首页 premium-card 呼应 */
+
+.dfc {
+  display: flex;
+  align-items: center;
+  margin: var(--space-lg) var(--space-xl) 0;
+  padding: var(--space-lg);
+  border-radius: var(--radius-xl);
+  border: 1px solid rgba(212, 160, 85, 0.35);
+  background: linear-gradient(135deg, rgba(212, 160, 85, 0.1), rgba(212, 160, 85, 0.03));
+  transition: opacity var(--duration-fast) ease, transform var(--duration-fast) ease;
+
+  &:active {
+    opacity: 0.85;
+    transform: scale(0.98);
+  }
+}
+
+/* ===== 引导态 / 失败降级 ===== */
+.dfc-guide {
+  justify-content: space-between;
+
+  .dfc-guide-title {
+    display: block;
+    font-size: var(--font-md);
+    font-weight: bold;
+    color: var(--color-accent);
+  }
+
+  .dfc-guide-desc {
+    display: block;
+    margin-top: 6px;
+    font-size: var(--font-sm);
+    color: var(--color-text-secondary);
+  }
+
+  .dfc-guide-arrow {
+    font-size: 40px;
+    color: var(--color-accent);
+    line-height: 1;
+  }
+}
+
+/* ===== 骨架态 ===== */
+.dfc-skeleton {
+  &:active {
+    opacity: 1;
+    transform: none;
+  }
+
+  .dfc-sk-circle {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    background: rgba(212, 160, 85, 0.12);
+    margin-right: var(--space-lg);
+    animation: dfc-pulse 1.4s ease-in-out infinite;
+  }
+
+  .dfc-sk-lines {
+    flex: 1;
+  }
+
+  .dfc-sk-line {
+    height: 24px;
+    border-radius: 12px;
+    background: rgba(212, 160, 85, 0.1);
+    margin-bottom: 14px;
+    animation: dfc-pulse 1.4s ease-in-out infinite;
+  }
+
+  .dfc-sk-short {
+    width: 60%;
+    margin-bottom: 0;
+  }
+}
+
+@keyframes dfc-pulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+/* ===== 成功态 ===== */
+.dfc-ready {
+  .dfc-score-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-right: var(--space-lg);
+    flex-shrink: 0;
+  }
+
+  .dfc-score {
+    font-size: 56px;
+    font-weight: bold;
+    line-height: 1.1;
+  }
+
+  .dfc-score-label {
+    font-size: 20px;
+    color: var(--color-text-secondary);
+    letter-spacing: 2px;
+  }
+
+  .dfc-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .dfc-ganzhi {
+    display: block;
+    font-size: var(--font-sm);
+    color: var(--color-accent);
+    letter-spacing: 2px;
+  }
+
+  .dfc-summary {
+    display: -webkit-box;
+    margin-top: 6px;
+    font-size: var(--font-sm);
+    color: var(--color-text);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+
+  .dfc-yiji {
+    display: flex;
+    gap: var(--space-md);
+    margin-top: 8px;
+  }
+
+  .dfc-yi,
+  .dfc-ji {
+    font-size: 20px;
+    padding: 2px 14px;
+    border-radius: 8px;
+  }
+
+  .dfc-yi {
+    color: #90ee90;
+    background: rgba(144, 238, 144, 0.1);
+  }
+
+  .dfc-ji {
+    color: #ff8b8b;
+    background: rgba(255, 107, 107, 0.1);
+  }
+
+  .dfc-arrow {
+    font-size: 40px;
+    color: var(--color-accent);
+    line-height: 1;
+    margin-left: var(--space-sm);
+  }
+}
